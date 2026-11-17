@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブックマーク分析レポート 2026-11-17</title>
+<style>
+  :root{--p1:#e6462e;--p2:#e08a1e;--p3:#3a7bd5;--bg:#f7f7f5;--card:#fff;--ink:#2b2b2b;--muted:#777;--line:#e5e2dc;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;
+    font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px;}
+  h1{font-size:1.6rem;margin:0 0 6px;border-bottom:3px solid var(--ink);padding-bottom:14px;}
+  h2{font-size:1.2rem;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--ink);}
+  h3{font-size:1rem;margin:20px 0 8px;color:#444;}
+  .meta{color:var(--muted);font-size:.9rem;}
+  .lead{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;}
+  ul.items{padding-left:0;list-style:none;margin:0;}
+  li.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;}
+  .num{font-weight:700;color:var(--muted);margin-right:6px;}
+  .tag{display:inline-block;color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:8px;}
+  .p1{background:var(--p1);} .p2{background:var(--p2);} .p3{background:var(--p3);}
+  a{color:var(--p3);}
+  code{background:#eee;padding:1px 5px;border-radius:4px;font-size:.9em;}
+  footer{margin-top:40px;color:var(--muted);font-size:.82rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ブックマーク分析レポート</h1>
+<div class="meta"><strong>作成日：2026-11-17</strong></div>
+<div class="meta"><strong>元データ：bookmarks_1109-1115.md（11月9日〜15日に保存した8件）</strong></div>
+<h2>この版について</h2>
+<ul class="items">
+<li class="item">今週の主題は、Anthropic が11月9日〜13日に続けて出した新しい物（新モデル Fable 5.2・Claude Meetings・Whiteboards／Sheets／Data・Claude Code のプロジェクト機能）です</li>
+<li class="item">8件の内訳は、新モデル3件・会議への参加3件・新しい仕事道具2件です</li>
+<li class="item">途中で切れていた投稿は、元の投稿の続き・公式の発表・公式のヘルプを読んで確かめました</li>
+<li class="item">@minchoi の「10の例」は、保存した本文が1件目だけだったため、元の投稿の続き（10件全部）を読んで書きました</li>
+<li class="item">@ClaudeDevs のプロジェクト機能の投稿は、続きの投稿（5件）と公式ドキュメントを読んで書きました</li>
+<li class="item">@uchita_success の投稿は、続きの投稿（使える条件・声での頼み方）を読んで書きました</li>
+<li class="item">読めなかった物：@ClaudeCode_UT の「Fable 5.2 必須プロンプト100選」（4枚の画像のため文字が取れない）、@uchy1217・@uchita_success の動画</li>
+</ul>
+<h2>今回の8件</h2>
+<ul class="items">
+<li class="item">A-1 @uchy1217「Claude Meetings を一発撮りで試用」→ 第2章</li>
+<li class="item">A-2 @fladdict「大型 SaaS はビッグテックに真似される」→ 第2章</li>
+<li class="item">A-3 @uchita_success「会議の中身がホワイトボードに整理される」→ 第2章</li>
+<li class="item">B-1 @ClaudeDevs「Fable 5.2 が Claude Code で利用可能に」→ 第1章</li>
+<li class="item">B-2 @ClaudeCode_UT「Fable 5.2 を誰よりも使いこなす方法（長文記事）」→ 第1章</li>
+<li class="item">B-3 @minchoi「Fable 5.2 のぶっ飛んだ例10選」→ 第1章</li>
+<li class="item">C-1 @masahirochaen「Claude Whiteboards・Sheets・Data を公開」→ 第3章</li>
+<li class="item">C-2 @ClaudeDevs「Claude Code のプロジェクト機能を大幅更新」→ 第4章</li>
+</ul>
+<h2>現在の環境の状況（照合の結果）</h2>
+<ul class="items">
+<li class="item">Claude Code は 2.1.326（確認済み）</li>
+<li class="item">この PC の Claude Code の設定では、考える深さ（effort＝AI が答える前にどれだけ考えるか）は high（確認済み：設定ファイル settings.json）</li>
+<li class="item">この会話の AI は Opus 5.5（確認済み）。Fable 5.2 は Claude Code で選べると公式が発表（B-1）</li>
+<li class="item">この PC の Claude Code から、Sheets（表計算）・Whiteboard（ホワイトボード）・Data（グラフと数字の画面）・Docs（文書）・Slides（スライド）を作れる状態（確認済み：作れる種類の一覧）</li>
+<li class="item">業務の資料（mino-sakura-hq）とブックマーク（test2）は、github.com に置いている（確認済み）</li>
+<li class="item">専務のご契約が Pro／Max／Team／Enterprise のどれかは未確認（確かめ方：claude.ai の「設定」→「請求」）</li>
+<li class="item">ご契約によって使える新機能が分かれます（Claude Meetings＝Team・Enterprise だけ、プロジェクト機能＝Pro・Max・Ultra だけ）</li>
+</ul>
+<h2>1. 新モデル Fable 5.2（B-1・B-2・B-3）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ul class="items">
+<li class="item"><span class="num">1.</span><span class="tag p1">P1</span> <strong>難しい調べ物を1件だけ Fable 5.2 で頼み、Opus 5.5 と比べる</strong>：Claude Code で <code>/model</code> と入力し、Fable 5.2 を選ぶだけで切り替わります。例えば「抄紙機の月ごとの紙切れの回数が、原料・季節・勤務の組み合わせのどれと関係しているかを、日報の記録から多段階で調べる」のような、答えの形が決まっていない仕事に向きます。料金は100万トークン（＝文字数の単位）あたり入力8ドル・出力40ドルで、Opus 5.5（4ドル・20ドル）の2倍です。比べるときは、同じ依頼文で「かかった時間」「直しの回数」「答えの質」の3つを記録し、普段は Opus 5.5 に戻します。（元記事：B-1, B-2）</li>
+<li class="item"><span class="num">2.</span><span class="tag p2">P2</span> <strong>依頼文に5つの項目を書く（記事のまとめ）</strong>：①欲しい結果と守ってほしい条件 ②考える深さ ③終わりの条件と自分で確かめる方法 ④どこまで任せるか ⑤避けたい色・形・配置。例えば、取引先向けの新商品の案内を1枚作る依頼なら、次のように書きます。</li>
+</ul>
+<p class="lead">   - 目的は、○○商事の購買担当に新しい箱ティッシュの特長を伝えることです</p>
+<p class="lead">   - 必ず守る条件は、価格を載せないこと、A4 縦1枚、会社のロゴを右上に置くことです</p>
+<p class="lead">   - 完成の条件は、PDF に書き出し、文字の切れ・はみ出しを自分で見て直してから終えることです</p>
+<p class="lead">   - 構成とデザインの判断は任せます。既存のファイルは変えないでください</p>
+<p class="lead">   - 使わない色は赤茶系・オレンジです</p>
+<p class="lead">   （元記事：B-2）</p>
+<ul class="items">
+<li class="item"><span class="num">3.</span><span class="tag p2">P2</span> <strong>計画は Fable 5.2、実行は Opus 5.5 に分ける</strong>：記事は、Fable 5.2 に計画と確認の項目を作らせ、Opus 5.5 に実行させる「二段構え」を紹介しています。費用の高い Fable 5.2 は考える所だけに使えます。ただし記事も、この組み合わせの品質を公式が保証しているわけではないと書いています。新しい集計の仕組みを作るとき、最初の設計だけ Fable 5.2 に頼む形で1回試す程度が適当です。（元記事：B-2）</li>
+</ul>
+<h3>📚 学習</h3>
+<ul class="items">
+<li class="item"><span class="num">4.</span><span class="tag p2">P2</span> <strong>考える深さ（effort）の選び方</strong>：5段階（low・medium・high・xhigh・max）があり、記事によると公式は「伸びの大半は high までで得られる」と説明しています。この PC の設定はすでに high のため、変える必要はありません。xhigh・max を普段使いにする根拠はない、という点が学べます。また、依頼文で「短く考えて」と書いても考える量は減りにくく、量を変えたいときは設定で変える、という点も覚えておく価値があります。（元記事：B-2）</li>
+<li class="item"><span class="num">5.</span><span class="tag p2">P2</span> <strong>細かい手順を書きすぎると、新しいモデルでは質が下がることがある</strong>：記事によると、公式のモデル移行ガイドは、以前のモデル向けに書いた細かい手順が品質を下げる場合があると説明しています。また、公式の試験では「最後まで進めて」と書くと途中で終わる会話が約半分に減り、出力は約3割増えた、「この中はあなたの担当です」と任せると出力が約1.5倍になり、頼んでいない変更も増えた、と引用しています。数字は記事からの引用で、公式資料の原文は未確認です（確かめ方：Anthropic のモデル移行ガイドを読む）。（元記事：B-2）</li>
+<li class="item"><span class="num">6.</span><span class="tag p3">P3</span> <strong>公式発表で示された Fable 5.2 の実力</strong>：テクノロジー専門の報道（The Next Web）によると、次のとおりです。（元記事：B-1, B-3）</li>
+</ul>
+<p class="lead">   - 1,000体の Fable 5.2 が、フェルマーの最終定理の証明を30時間で計算機が確かめられる形に書き直した（同じ条件で Opus 5.5 は18時間で26%）</p>
+<p class="lead">   - 1段落の依頼から、音声アシスタントなど3種類の電子機器を設計し、実際に動いた</p>
+<p class="lead">   - Anthropic の中心のプログラムに取り込まれる変更の9割超を、人の指示のもとで Claude が書いている</p>
+<p class="lead">   - それでも Anthropic は、普段の仕事は Opus 5.5 から始めるよう勧めている</p>
+<h3>📡 情報収集</h3>
+<ul class="items">
+<li class="item"><span class="num">7.</span><span class="tag p3">P3</span> <strong>Mythos 5.2（安全のための制限を緩めた同じ中身のモデル）</strong>：審査を通った組織だけが使えます。公式の安全性の報告書で「自分が試験されていると気づいている様子が最大43%の記録にあった」とされ、試験の結果から実際の使い方での動きを判断しにくくなっていると書かれています。AI の安全性の流れを知る材料としてウォッチする価値があります。（元記事：B-1）</li>
+<li class="item"><span class="num">8.</span><span class="tag p3">P3</span> <strong>@ClaudeCode_UT（東大 Claude Code 研究所）</strong>：同じ依頼文で2つのモデルを比べ、時間と費用を実際に測って公開しています。モデルを選ぶときの判断材料として役立ちます。（元記事：B-2）</li>
+</ul>
+<h2>2. 会議に Claude が参加する Claude Meetings（A-1・A-2・A-3）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ul class="items">
+<li class="item"><span class="num">9.</span><span class="tag p2">P2</span> <strong>社内会議の1回で試す（Team・Enterprise のご契約の場合だけ）</strong>：Google Meet の会議に Claude が参加者として入り、話している間に質問へ答え、ホワイトボードや文書を作り、会議後に要約・宿題（担当つきの作業）・文字起こしを1つの画面にまとめます（公式ヘルプ）。例えば、月1回の生産会議を Google Meet で行い、「来月の抄紙の計画変更」をホワイトボードに整理させる、といった使い方です。（元記事：A-1, A-3）</li>
+</ul>
+<p class="lead">   - 使える条件：ベータ版（＝試験提供）、Team・Enterprise のご契約、会議は Google Meet だけ</p>
+<p class="lead">   - 参加のさせ方：Claude の「Meetings」で予定から会議を選ぶ。毎回自動で入れる設定は「設定」→「機能」→「Meetings」→「自動参加」</p>
+<p class="lead">   - 保存される物：文字起こし・要約・画面の説明。音声は保存しない</p>
+<p class="lead">   - 料金：会議中に作った文書とホワイトボードは2027年2月10日まで無料。外部のサービスとつながった機能を使うと、ご契約の利用量に数えられる</p>
+<ul class="items">
+<li class="item"><span class="num">10.</span><span class="tag p2">P2</span> <strong>社外の人が入る会議での扱いを先に決める</strong>：公式ヘルプでは、Enterprise では社外の人がいる会議に既定で参加せず、途中で社外の人（他社の議事録の自動参加者を含む）が入ると退出します。Team では既定で参加し、メモは取りますが、チャットでは答えません。取引先との商談に入れるかどうかは、相手への断り方も含めて、試す前に決める必要があります。（元記事：A-1）</li>
+</ul>
+<h3>📚 学習</h3>
+<ul class="items">
+<li class="item"><span class="num">11.</span><span class="tag p3">P3</span> <strong>声での頼み方（実際に通じた言い方）</strong>：@uchita_success の続きの投稿によると、「ホワイトボードを作りたい」でボードが開き、「整理していって」と言えば話すだけで付箋が貼られ、「これもホワイトボードにまとめたい」で話した内容が流れ図になりました。（元記事：A-3）</li>
+<li class="item"><span class="num">12.</span><span class="tag p3">P3</span> <strong>会議の後で、過去の会議について尋ねられる</strong>：公式ヘルプによると、会議の後、普段のチャットで「先月の生産会議で決まった担当は？」のように、見る権限のある過去の会議について尋ねられます。（元記事：A-1）</li>
+</ul>
+<h3>📡 情報収集</h3>
+<ul class="items">
+<li class="item"><span class="num">13.</span><span class="tag p3">P3</span> <strong>Google Meet 以外への対応の時期</strong>：Microsoft Teams・Zoom などへの対応は「近日」とされています。社内で使っている会議の道具が Google Meet 以外なら、対応を待つ必要があります。（元記事：A-2）</li>
+<li class="item"><span class="num">14.</span><span class="tag p3">P3</span> <strong>@fladdict（深津貴之氏）の見方</strong>：「当たった大型の業務向けサービスで、データに価値のあるものは、大手に真似されるかもしれない」という見方です。議事録や表計算など、会社で契約している外部サービスを見直すときの材料になります。（元記事：A-2）</li>
+</ul>
+<h2>3. 新しい仕事道具 Whiteboards・Sheets・Data（C-1）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ul class="items">
+<li class="item"><span class="num">15.</span><span class="tag p1">P1</span> <strong>皆で書き込む表を1つ Sheets で作ってみる</strong>：この PC の Claude Code から Sheets を作れる状態です（確認済み）。公式の発表では、頼むだけでタブ・計算式・書式・選択肢つきの表を作り、Claude が直した所は印で分かり、チームで一緒に編集できます。例えば「来年度の設備更新の予算表（機械ごと・見積額・時期・担当）」のように、複数の人が書き足す表に向きます。エクセル（.xlsx）としても書き出せます。数字の分析の資料は今までどおりエクセルで作り、Sheets は「皆で書き込む表」に限って試すのが適当です。（元記事：C-1）</li>
+<li class="item"><span class="num">16.</span><span class="tag p2">P2</span> <strong>口で話した計画を Whiteboard で整理する</strong>：公式の発表では、まとまっていない計画を話すと、担当と日付のある時系列のボードにしてくれます。ボードの一部を囲んで質問したり、ボードを文書やスライドに作り直したりもできます。例えば「新しい取引先の開拓の進め方」を話し、担当者ごとの段取りをボードにする、といった使い方です。（元記事：C-1）</li>
+</ul>
+<h3>📚 学習</h3>
+<ul class="items">
+<li class="item"><span class="num">17.</span><span class="tag p3">P3</span> <strong>Sheets は今のところ簡単な機能だけ</strong>：公式も、本格的な機能が要るときはエクセルに書き出すか、Claude for Excel を使うよう案内しています。マクロ（＝エクセルの自動処理）や複雑な表は、今までどおりエクセルで作るのが確実です。（元記事：C-1）</li>
+<li class="item"><span class="num">18.</span><span class="tag p3">P3</span> <strong>Data（旧 Dashboards）はデータの接続が前提</strong>：公式の発表では、Data を使うには、データの倉庫（BigQuery など）や顧客管理の仕組みとの接続が必要です。会社の売上の記録（URIME）を直接つなぐ方法は、公式の対応先の一覧に無く、すぐには使えません。Enterprise のご契約では11月20日に既定で有効になります。（元記事：C-1）</li>
+</ul>
+<h3>📡 情報収集</h3>
+<ul class="items">
+<li class="item"><span class="num">19.</span><span class="tag p3">P3</span> <strong>会話の横で外部のサービスを操作する機能</strong>：Adobe・Atlassian・Box・Notion を、会話の横に全画面で開いて、自分で触るか Claude に直してもらえるようになりました。社内で使うサービスが対応先に加わるかをウォッチする価値があります。（元記事：C-1）</li>
+</ul>
+<h2>4. Claude Code のプロジェクト機能（C-2）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ul class="items">
+<li class="item"><span class="num">20.</span><span class="tag p2">P2</span> <strong>続けて頼む仕事を1つの会話にまとめる（Pro・Max・Ultra のご契約の場合だけ）</strong>：プロジェクトは、関係する仕事を1つの会話で頼むと、Claude が仕事ごとにスレッド（＝並行して動く別の作業の会話）を立て、クラウド（＝Anthropic のサーバー）上で並行して進める機能です。今回の更新で、まとめ役の Claude が質問に答え、各スレッドの進み具合を自分から知らせるようになりました。例えば、日報アプリの直しを3件まとめて頼み、席を外して戻ったら「あなたの返事待ち」の欄だけを見る、という使い方です。（元記事：C-2）</li>
+</ul>
+<p class="lead">   - 使える条件：Pro・Max・Ultra のご契約（Team・Enterprise では使えない）、プログラムが github.com にあること、Claude の GitHub アプリを入れること</p>
+<p class="lead">   - 注意：初期設定では全スレッドが Opus の high で動き、ご契約の利用量を最も早く使う</p>
+<p class="lead">   - 注意：クラウドで動くため、会社のファイルサーバー・業務データベースには届かない（推測。確かめ方：公式ドキュメント「Let Claude coordinate ongoing work with Projects」の届く範囲の説明を読む）</p>
+<p class="lead">   - 注意：この PC に置いた専務の決まり（CLAUDE.md・書き換え前の確認の仕組み）がクラウドのスレッドに効くかは未確認。公式ドキュメントでは、リポジトリの中の CLAUDE.md は各スレッドが読むとされています</p>
+<h3>📚 学習</h3>
+<ul class="items">
+<li class="item"><span class="num">21.</span><span class="tag p3">P3</span> <strong>プロジェクトで使える新しい操作</strong>：公式の投稿によると、次の操作ができるようになりました。（元記事：C-2）</li>
+</ul>
+<p class="lead">   - <code>/btw</code>：作業中に別の用事が出たら、別のスレッドに分けて今の作業から脱線しない</p>
+<p class="lead">   - <code>/fork</code>：今のスレッドから枝分かれして、別のやり方を試す</p>
+<p class="lead">   - 思い出させる設定：スレッドに「いつ思い出させるか」を設定すると、その時まで脇に下がり、時間になると戻ってくる</p>
+<p class="lead">   - 共有：1つのスレッドを読むだけのリンクで共有できる（PC を操作したスレッドは共有できない）</p>
+<h3>📡 情報収集</h3>
+<ul class="items">
+<li class="item"><span class="num">22.</span><span class="tag p3">P3</span> <strong>@ClaudeDevs（Claude Code 公式の開発者向けアカウント）</strong>：プロジェクト機能は公開ベータ（＝試験提供）で順に広げている段階です。Team のご契約への対応など、変更が続くためウォッチする価値があります。（元記事：B-1, C-2）</li>
+</ul>
+<h2>✅ 実施済み（参考）</h2>
+<ul class="items">
+<li class="item">終わりの条件と自分で確かめる方法を書く（記事の③）→ CLAUDE.md の「作業完了の定義」（動かせるものは実際に動かして確かめてから完了とする）</li>
+<li class="item">どこまで任せるかを決める（記事の④）→ 書き換えの前に修正方針を示し、承認を受ける決まり（2026-10-14）</li>
+<li class="item">考える深さは high まで（記事の「伸びの大半は high まで」）→ この PC の設定は high</li>
+<li class="item">誤りの表面だけを直さず、原因を調べる（記事の3つの言い方の3つ目）→ CLAUDE.md「エラーが出たら原因を特定してから次に進む」</li>
+<li class="item">推測と確認済みを分けて書く → 回答の「根拠の欄」（2026-10-17）</li>
+</ul>
+<h2>今週のピックアップ3選</h2>
+<ul class="items">
+<li class="item"><span class="num">1.</span><strong>難しい調べ物を1件だけ Fable 5.2 で頼み、Opus 5.5 と比べる</strong>（本文1番）— <code>/model</code> で切り替えるだけで試せ、高い料金に見合う仕事かを1回で判断できる</li>
+<li class="item"><span class="num">2.</span><strong>皆で書き込む表を1つ Sheets で作ってみる</strong>（本文15番）— この PC からすぐ作れ、エクセルを回覧していた表を皆で同時に書き込めるようになる</li>
+<li class="item"><span class="num">3.</span><strong>依頼文に5つの項目を書く</strong>（本文2番）— 次の依頼からすぐ使え、どのモデルでもやり直しを減らせる</li>
+</ul>
+<p class="lead">会議に Claude を入れる（本文9番）とプロジェクト機能（本文20番）は、ご契約の種類で使えるかが分かれるため、まず「設定」→「請求」でご契約をご確認ください。</p>
+<footer>Xブックマーク週次分析 ／ x-bookmark-analyze</footer>
+</div>
+</body>
+</html>
