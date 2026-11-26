@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブックマーク分析レポート 2026-11-26</title>
+<style>
+  /* ★2026-11-26 枠（カード）をやめた体裁。見出しの下線と番号だけで区切る */
+  body{margin:0;background:#fff;color:#222;line-height:1.8;
+    font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 60px;}
+  h1{font-size:1.5rem;margin:0 0 8px;}
+  h2{font-size:1.2rem;margin:32px 0 8px;padding-bottom:4px;border-bottom:1px solid #ccc;}
+  h3{font-size:1.02rem;margin:20px 0 4px;}
+  .meta{color:#555;font-size:.92rem;}
+  p{margin:4px 0;}
+  ol,ul{margin:4px 0;padding-left:1.6em;}
+  li{margin:3px 0;}
+  hr{border:none;border-top:1px solid #ddd;margin:28px 0;}
+  /* ★2026-11-26 専務指示：P1〜P3 は色の四角に白い太字（本文と同じ大きさ）で目立たせる */
+  .tag{display:inline-block;color:#fff;font-weight:700;font-size:1em;line-height:1.4;
+    padding:0 7px;border-radius:4px;margin-right:6px;}
+  .p1{background:#d0392b;} .p2{background:#d9822b;} .p3{background:#2e6db4;}
+  a{color:#2e6db4;}
+  code{background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:.92em;}
+  footer{margin-top:40px;color:#888;font-size:.82rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ブックマーク分析レポート</h1>
+<div class="meta"><strong>作成日：2026-11-26</strong></div>
+<div class="meta"><strong>元データ：bookmarks_1116-1126.md（11月16日〜26日に保存した15件）</strong></div>
+<h2>この版について</h2>
+<ul>
+<li>今週の主題は、Anthropic が11月24日に出した「アーティファクトをパソコンのアプリにする機能（Install as app）」です（15件中7件）
+</li>
+<li>ほかは、常に動くエージェント Duet 2件・Claude Code の Code Mode 2件・デスクトップ版のサイドパネル 2件・公式スキル 2件です
+</li>
+<li>11月23日の週の定期収集は、ログインの期限切れで止まっていました。今日ログインし直して、16日以降の分をまとめて集めました
+</li>
+<li>途中で切れていた投稿は、元の投稿・続きの投稿・公式のヘルプとドキュメントを読んで確かめました
+</li>
+<li>@TawohAwa（A-4）は、続きの投稿5件を読んで書きました
+</li>
+<li>@masa_ai_med（B-2）は本文が画像1枚のため、画像を見て「Claude Duet へようこそ」の画面であることを確かめました
+</li>
+<li>@sachiAi_comp（C-1）の Code Mode は、公式ドキュメント（code.claude.com/docs/en/code-mode）を読んで書きました
+</li>
+<li>@danikkk_wqs（C-2）の「98.7%減」は、元の Anthropic 技術ブログ（Code execution with MCP）と、続きの投稿の依頼文を読んで書きました
+</li>
+<li>動画は、画面を数秒ごとに写真にして読みました（A-3＝2本のアプリを作る様子、A-6・A-7＝公式の紹介動画、D-1＝サイドパネルの動画）
+</li>
+<li>@masahirochaen（B-1）の画像4枚を見て、Duet の画面（タスク・作った物・パソコンの作業の一覧・会話）を確かめました
+</li>
+<li>アプリ化・Duet・/ship は、公式のヘルプとドキュメントを全文読んで書きました
+</li>
+<li>次のログインの期限は 2026-12-26（確認済み：claude auth status）。定期収集を止めないには、期限の前に <code>claude setup-token</code> で無人実行用の鍵を作る必要があります
+</li>
+<li>読めなかった物：A-4 の続きの投稿に付いた動画1本（手順の文は読みました）
+</li>
+<li>公式スキル（E-1・E-2）の数字は確かめました：スター約20万（GitHub）、導入数 xlsx 約20.6万・web-artifacts-builder 約12.4万（skills.sh）
+</li></ul>
+<h2>今回の15件</h2>
+<ul>
+<li>A-1 @Sokichi_Hoshino「アプリ化の経営者向け活用法5つ」→ 第1章
+</li>
+<li>A-2 @YildizDikme「説明すれば Mac・Windows のアプリになる」→ 第1章
+</li>
+<li>A-3 @shota7180「繰り返し頼む仕事をアプリにする」→ 第1章
+</li>
+<li>A-4 @TawohAwa「アプリ化の手順とできること」→ 第1章
+</li>
+<li>A-5 @Layton_Gott「11/24 の発表まとめ」→ 第1章・第4章
+</li>
+<li>A-6 @shota7180「アプリ化の速報」→ 第1章
+</li>
+<li>A-7 @ClaudeDevs「公式発表：アプリとしてインストール」→ 第1章
+</li>
+<li>B-1 @masahirochaen「Duet が利用可能に」→ 第3章
+</li>
+<li>B-2 @masa_ai_med「Team プランにも Duet」→ 第3章
+</li>
+<li>C-1 @sachiAi_comp「Code Mode の要点5つ」→ 第2章
+</li>
+<li>C-2 @danikkk_wqs「トークン 98.7% 減の公式の方法」→ 第2章
+</li>
+<li>D-1 @ClaudeDevs「サイドパネルを刷新」→ 第5章
+</li>
+<li>D-2 @masahirochaen「サイドパネル刷新の解説」→ 第5章
+</li>
+<li>E-1 @okapi_fukugyo「web-artifacts-builder」→ 第6章
+</li>
+<li>E-2 @okapi_fukugyo「xlsx」→ 第6章
+</li></ul>
+<h2>現在の環境の状況（照合の結果）</h2>
+<ul>
+<li>この PC（Linux）の Claude Code は 2.1.332・ネイティブ版（確認済み：claude doctor）
+</li>
+<li>この PC の Claude Code は、許可のしかたが auto（自動で判断するモード）（確認済み：settings.json）
+</li>
+<li>この会話の AI は Opus 5.5（確認済み）
+</li>
+<li>書き換え前の確認（approval-gate）などは、Edit・Write・Bash を呼ぶ前に動く形で入っている（確認済み：settings.json）
+</li>
+<li>claude.ai 側に Gmail・Google カレンダー・Google ドライブなどがつながっている（確認済み：claude mcp list）
+</li>
+<li>アプリ化は Mac・Windows の Claude Desktop だけ。この Linux の PC では使えない（確認済み：公式ヘルプ）
+</li>
+<li>専務のご契約は Max（5倍の枠）（確認済み：claude auth status）。アプリ化・Code Mode・MCP のスキルは Max で使える
+</li>
+<li>この PC で Code Mode を実際に起動し、「Code Mode (experimental) is on」と出ることを確かめた（Claude Max・auto のモード）
+</li>
+<li>Duet は、公式ヘルプでは「米国だけ・順番待ち」のため、日本で使えるかは未確認（B-1・B-2 の日本の利用者は使えている）
+</li>
+<li>業務のリポジトリ（mino-sakura-hq）は公開していない設定（確認済み：外から開けない）。この PC の GitHub の道具（gh）はログインしていない（確認済み）
+</li>
+<li>Windows の PC（miryo）の Claude Desktop の版は未確認（確かめ方：☰ →「Help」→「Check for Updates」）
+</li></ul>
+<hr>
+<h2>1. アーティファクトをパソコンのアプリにする（A-1〜A-7）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ol>
+<li><span class="tag p1">P1</span> <strong>Windows の PC で、期日を知らせるアプリを1つ作って入れる</strong>：Claude Desktop を 6.28899.0 以降に更新し、アーティファクトを作って「Install as app」を押します。例えば「原料の発注日・取引先への支払日・契約の更新日を登録し、前日と当日の朝9時に通知を出す」アプリです。許可は「通知」と「タスクトレイのアイコン」だけ Allow にし、Full access（ファイルの読み書きやプログラムの実行）は使いません。タスクトレイのアイコンがあるアプリは、ウィンドウを閉じても動き続けます（公式ヘルプ）。ご契約は Max のため、管理者の設定は要りません。（元記事：A-1, A-7）詳しい説明は別資料「アプリ化の説明（1番）」にあります。
+</li>
+<li><span class="tag p2">P2</span> <strong>社内の数人で使う入力用の道具をアプリにして共有する</strong>：元のアーティファクトを直すと、配ったアプリも全部新しくなります（公式ヘルプ）。例えば「抄紙機の勤務交代のときの引き継ぎ（異常・やり残し・次の勤への頼み）を入れる画面」を作り、課長と共有する形です。ただし、アプリを開くには Claude Desktop にサインインし、インターネットにつながっている必要があります（公式ヘルプ）。Claude のアカウントを持たない現場の人には配れません。また Max のご契約では「組織の外」＝専務以外の全員のため、課長が入れるときは警告つきの確認が出て、Full access は許可できません（公式ヘルプ）。（元記事：A-1, A-2）
+</li>
+<li><span class="tag p2">P2</span> <strong>会議メモから「やること・担当者・期限」の表を出すアプリ</strong>：A-3 の動画では、Claude Desktop で Fable 5.2 に頼み、2本のアプリを作って入れています。（元記事：A-1, A-3）
+<ul>
+<li>「Task Catch」：会議メモを貼ると、やること・担当者・期限の表にする。担当者や期限が決まっていない行は目立つ色で示し、行ごとに元の文を見られる。エクセル用にコピーできる
+</li>
+<li>「TextFix」：書きかけの文を貼り、用途（社内への確認依頼・取引先へのメール・チャット向け・読みやすく整える）を選ぶと整える
+</li>
+<li>例えば、抄紙の定例会議のメモから「誰が・いつまでに・何を」を出し、エクセルの宿題の一覧に貼る使い方ができます
+</li>
+<li>会議中に使うなら「ほかのウィンドウの上に浮かせる表示」を許可すると、会議の画面の手前に置けます（この許可はマウスの位置を読むことも含む・公式ヘルプ）
+</li></ul>
+</li></ol>
+<h3>📚 学習</h3>
+<ol start="4">
+<li><span class="tag p2">P2</span> <strong>アプリに与える許可のしくみ</strong>：公式ヘルプの要点は次のとおりです。（元記事：A-1, A-4）
+<ul>
+<li>許可は5種類（通知・ほかのアプリ使用中のキー操作・ウィンドウの上に浮かせる表示・メニューバー／タスクトレイ・Full access）
+</li>
+<li>「Allow」は今の版だけに効き、作り直すと（自分で直した場合も）もう一度聞かれる
+</li>
+<li>アプリがほかのサイトからプログラムを読み込む場合、その中身は許可を聞き直さずに変わりうる
+</li>
+<li>組織の外の人が作ったアプリ・作った人が分からないアプリは、警告つきで許可を聞かれる
+</li>
+<li>Anthropic はアプリを入れる前に審査しない（A-5）。Full access は自分で作った物にだけ許す
+</li>
+<li>アプリを作るときも、アプリが Claude に頼むときも、ご契約の利用枠を使う
+</li>
+<li>入れるときの確認画面には「ファイルに触れず、プログラムも動かさない（許可した場合を除く）」と出る（A-7 の動画）
+</li>
+<li>Docs・Slides・Sheets の型から作った物は、アプリにできない（公式ヘルプ「今の制限」）
+</li></ul>
+</li></ol>
+<h3>📡 情報収集</h3>
+<ol start="5">
+<li><span class="tag p3">P3</span> <strong>公式ヘルプ「Install an artifact as an app」</strong>：ベータのため「今の制限」の欄が変わっていきます。Linux への対応や、Claude Code で作ったアーティファクトを入れられるか（未確認）を見ておく価値があります。（元記事：A-7）
+</li></ol>
+<hr>
+<h2>2. Claude Code の Code Mode（C-1・C-2）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ol start="6">
+<li><span class="tag p1">P1</span> <strong>この PC の Claude Code で Code Mode を1回試す</strong>：Code Mode は、AI がツールを1回ずつ呼ぶ代わりに、段取りを小さなプログラムに書いてまとめて動かす試験中の機能です。この PC は版（2.1.323 以上）・ネイティブ版・Opus 5.5 の条件を満たしています。ターミナルで <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude</code> と打って起動し、最初の確認で「Yes」を選びます。例えば「mino-sakura-hq の説明資料の中から、存在しないファイルを指すリンクを一覧にして」のように、たくさんのファイルを見て結果だけ欲しい仕事に向きます。この PC で実際に起動し、使えることを確かめました。Code Mode の間は、Remote Control（スマホなどからの操作）・Claude in Chrome・画面の操作が使えず、Code Mode で始めた会話は Code Mode をオンにしないと再開できません（起動時の説明）。（元記事：C-1）
+</li>
+<li><span class="tag p2">P2</span> <strong>試す前に、書き換え前の確認が Code Mode でも効くかを確かめる</strong>：公式ドキュメントの要点は次のとおりです。（元記事：C-1）
+<ul>
+<li>書き換え前の確認のようなフック（PreToolUse）は、Code Mode でも Edit・Bash など普段の名前で動く
+</li>
+<li>ただし Bash の命令は <code>cd &#x27;app&#x27; &amp;&amp; git push</code> のようにつながって届くことがあり、フックは命令の部分ごとに見る必要がある
+</li>
+<li>auto のモードでは、AI の安全判定は1回ずつの操作でなく、プログラム全体を見る。動かしてから決まる値（検索結果のファイル名など）は判定に入らない
+</li>
+<li>フックが失敗したときに操作を止めたい場合は、フックに <code>&quot;onFailure&quot;: &quot;block&quot;</code> を付ける
+</li>
+<li>公式の確かめ方：リモートの無いリポジトリで auto のモードにし、<code>git push origin main</code> を頼んで止まるかを見る
+</li>
+<li>この PC の書き換え前の確認が Code Mode で効くかは、まだ確かめていません。試すには保護された場所へ書き込もうとする必要があるため、専務の承認をいただいてから行います
+</li></ul>
+</li></ol>
+<h3>📚 学習</h3>
+<ol start="8">
+<li><span class="tag p2">P2</span> <strong>コードでツールを呼ぶと読み込む量が減る理由（Anthropic 技術ブログ）</strong>：要点は次のとおりです。（元記事：C-2）
+<ul>
+<li>ツールの説明を最初に全部読まず、使う物だけ開く
+</li>
+<li>1万行の表も、プログラムで絞ってから AI に5行だけ見せる
+</li>
+<li>待ち合わせの繰り返し（「完了」の知らせを待つなど）はプログラムの中で回し、AI を毎回起こさない
+</li>
+<li>公式の例では、15万トークン（＝文字数の単位）が2千トークンに減った（98.7%減）
+</li>
+<li>ただし、AI が書いたプログラムを安全に動かす囲い（サンドボックス）が別に要る
+</li>
+<li>投稿の続きの依頼文（Claude Code に貼る用）は6項目：①つないだ道具を1つ1ファイルにする ②道具は検索して必要な物だけ読む ③大きなデータはコードで絞る ④繰り返しはコードで回す ⑤メールや電話番号は仮の印に置き換える ⑥動いたコードはスキルとして残す
+</li>
+<li>Claude Code では、Code Mode が「ツールをコードで呼ぶ」働きを組み込んでいるため、この依頼文で自前に作る必要は薄い（推測）
+</li></ul>
+</li></ol>
+<h3>📡 情報収集</h3>
+<ol start="9">
+<li><span class="tag p3">P3</span> <strong>Code Mode の変化</strong>：試験中の機能のため、今後の更新で変わる・無くなる可能性があると公式に書かれています。結果を待つ動かし方は10分で止まり、裏で動かす場合は最大2時間です。Claude Code の更新履歴（code.claude.com/docs/en/changelog）で追う価値があります。（元記事：C-1）
+</li></ol>
+<hr>
+<h2>3. 常に動くエージェント Claude Duet（B-1・B-2）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ol start="10">
+<li><span class="tag p2">P2</span> <strong>Duet の順番待ちに登録し、使えるようになったら朝のまとめを1週間任せる</strong>：公式ヘルプ（11月中旬更新）では、Pro・Max・Ultra の米国の利用者だけが順番待ちで使えます。一方、B-1・B-2 の日本の利用者は11/25〜26 に使い始めており、日本で使えるかは未確認です（確かめ方：Duet の製品ページで「Join the waitlist」を開く）。Duet は Claude の仮想マシン（＝Anthropic 側のパソコン）で動き、数時間ごとにつないだメールや予定を見て、朝にまとめを送り、判断が要るときだけ知らせます。例えば「取引先からの納期の問い合わせメールを拾い、返事の下書きまで作って知らせる」使い方です。メールの送信・支払い・署名・削除は、何をするかを見せて承認を待ちます。株の売買とお金の移動は承認しても行いません。裏での確認もご契約の利用枠を使います。試しの間は、使い切った枠を1回だけ満たせる権利が Max に付き、12月15日に切れます（公式ヘルプ）。（元記事：B-1, B-2）
+</li></ol>
+<h3>📚 学習</h3>
+<ol start="11">
+<li><span class="tag p3">P3</span> <strong>Claude Code との違い</strong>：Duet は Anthropic 側で動くので、パソコンやスマホを付けておく必要がありません。Claude のアカウントの記憶・スキル・つないだアプリを引き継ぎます。公式ヘルプでは、パソコンのファイルは見られず、Claude での作業は読めても変えられません。そのため、この PC の Claude Code の決まり（CLAUDE.md・書き換え前の確認）は Duet には届かないと考えられます（推測）。一方、B-1 の画像では、パソコンで動いている Claude Code の作業が「入力待ち」「あなたの番」としてスマホに並んでいます。（元記事：B-1）
+</li></ol>
+<h3>📡 情報収集</h3>
+<ol start="12">
+<li><span class="tag p3">P3</span> <strong>研究プレビューの弱点の改善</strong>：公式は「急ぎかどうかの判断を誤ることがある」「切符の予約など個人の用事は未熟」「動いているブラウザを見られない」と書いています。この3点が直るかを見ておく価値があります。（元記事：B-1）
+</li></ol>
+<hr>
+<h2>4. 同じ日の発表：MCP のスキル・Tasks・/ship（A-5）</h2>
+<h3>📚 学習</h3>
+<ol start="13">
+<li><span class="tag p2">P2</span> <strong>MCP サーバーがスキル（手順書）を配れるようになった（公開ベータ）</strong>：この PC には jina・context7・basic-memory・playwright などの MCP サーバー（＝Claude に外の道具をつなぐ仕組み）が入っており、今後これらがスキルを配る可能性があります。要点は次のとおりです。（元記事：A-5）
+<ul>
+<li>スキルは、サーバーにつないだときに見つかり、使うときだけ中身が読み込まれる
+</li>
+<li>仕様では、パソコンでプログラムを動かすスキルは利用者の承認が要り、中身が変われば承認し直す
+</li>
+<li>Claude Code では、auto のモードの安全判定が、承認を聞くかを決める
+</li>
+<li>許可のルールで、サーバーのスキルを止める・毎回聞かせることができる
+</li>
+<li>Pro・Max・Ultra は最初からオン（専務のご契約 Max ではすでにオン）、Team は管理者がオンにする
+</li>
+<li>詳しい説明は別資料「MCP のスキルの説明（13番）」にあります
+</li></ul>
+</li>
+<li><span class="tag p3">P3</span> <strong>Tasks と Elicitation が正式提供に</strong>：Tasks はサーバーに長い処理を裏で任せる仕組み、Elicitation は作業の途中で Claude が止まって利用者に確かめる仕組みです。（元記事：A-5）
+</li>
+<li><span class="tag p2">P2</span> <strong>/ship（コミットから PR・レビュー・見守りまで行う命令）は、業務のリポジトリでは使わない方がよい</strong>：公式ドキュメントで確かめた点は次のとおりです。（元記事：A-5）
+<ul>
+<li>公開していないリポジトリでは、保存していない変更を新しいファイルも含めてコミットし、確認の画面を出さない（数秒の間に Esc で止められるだけ）
+</li>
+<li>秘密の情報は「.env」のようなファイル名でしか見ない
+</li>
+<li>/ship 自身のコミットでは、書き換え前の確認（PreToolUse のフック）は動かない。保存のときの点検（githooks の pre-commit＝check_commit.py）は動く
+</li>
+<li>見守りの間の Claude のコミット・プッシュでは、保存のときの点検も動かない（git の点検を外して実行する）
+</li>
+<li>業務のリポジトリは公開していないため、上の動きがそのまま当てはまる。この PC は gh にログインしていないため、見守りは始まらない
+</li>
+<li>Windows では見守りが始まらない
+</li></ul>
+</li></ol>
+<hr>
+<h2>5. Claude Code デスクトップ版のサイドパネル（D-1・D-2）</h2>
+<h3>📡 情報収集</h3>
+<ol start="16">
+<li><span class="tag p3">P3</span> <strong>Windows・Linux への配信</strong>：変更点・ブラウザ・ファイル・ターミナル・横での質問・シミュレーターの6つが、作業の横にタブで並び、別ウィンドウにも出せます（D-1 の動画）。今は Mac から配信中で、Windows・Linux は近日です。この PC はターミナルで使っているため、Windows の Claude Desktop に届いたときに見比べる価値があります。（元記事：D-1, D-2）
+</li></ol>
+<hr>
+<h2>6. Anthropic 公式スキル（E-1・E-2）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ol start="17">
+<li><span class="tag p2">P2</span> <strong>web-artifacts-builder を、アプリにする画面を作るときだけ入れる</strong>：押す・選ぶ・つかんで動かすが実際に動く画面を作るスキルです。第1章のアプリ化と組み合わせると、見た目だけで押しても動かない画面を減らせます。入れ方は <code>npx skills add https://github.com/anthropics/skills --skill web-artifacts-builder</code> です。この PC にはすでにアーティファクトの体裁の決まり（artifact-design）があるため、1つ作って比べてから入れるかを決めるのが適当です。（元記事：E-1）
+</li></ol>
+<hr>
+<h2>✅ 実施済み（参考）</h2>
+<ul>
+<li>xlsx スキル（E-2・導入数 約20.6万）→ この PC の Claude Code で同じ公式スキル（anthropic-skills:xlsx）が使える。会社のエクセルには、体裁と検査の決まり（lib/excel_style.py・tools/check_excel.py）がある
+</li>
+<li>「見るだけの形から始める」（A-1 のコツ）→ 書き換えの前に修正方針を示し、承認を受ける決まり（2026-10-14）
+</li>
+<li>AI の点検を AI だけに任せず、機械で点検する（C-2 の引用記事「第二の脳」）→ 返答の点検（precheck-answer.py）・書き換え前の確認などの仕組み
+</li>
+<li>記憶の目次を短く保つ（C-2 の引用記事：MEMORY.md は先頭200行まで）→ 目次は1行1件で運用
+</li></ul>
+<hr>
+<h2>今週のピックアップ3選</h2>
+<ol>
+<li><strong>Windows の PC で、期日を知らせるアプリを1つ作って入れる</strong>（本文1番）— 今週の中心の機能で、会話の中に埋もれていた道具を毎日使える形にできる
+</li>
+<li><strong>この PC の Claude Code で Code Mode を1回試す</strong>（本文6番）— 条件はそろっており、1行で試せる。試す前に本文7番の確かめを行う
+</li>
+<li><strong>会議メモから「やること・担当者・期限」の表を出すアプリ</strong>（本文3番）— 動画で実際に動く物が示されており、会議のあとの宿題の整理をすぐ任せられる
+</li></ol>
+<footer>Xブックマーク週次分析 ／ x-bookmark-analyze</footer>
+</div>
+</body>
+</html>

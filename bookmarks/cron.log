@@ -943,3 +943,9 @@ Warning: this sign-in ends between 2026-11-22 and 2026-11-25 (in 6 days at the e
 11/9〜11/15 の8件は、今朝0時の定期実行で収集・Google Drive への保存・Discord への通知まで済んでいます（Drive に bookmarks_1109-1115.md があることを確認しました）。
 
 残りは分析用の空フォルダー（~/dotfiles/INBOX/bookmarks_analysis/2026-11-09）の作成だけです。フォルダーの作成は専務の承認が要る決まりのため、作らずに止めています。このフォルダーを作ってよろしいですか？
+Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
+11/16〜11/26 のブックマーク15件は、収集・Google Drive への保存・インデックス作成・Discord への通知まで終わりました（今回の実行では新着0件＝15件は本日18時の実行で収集済み）。
+
+内容は、Claude で作った道具をパソコンのアプリとして入れられる新機能の話が7件と最多です（インデックス＝bookmarks/bookmarks_index_1116-1126.md）。
+
+残りは分析用の空フォルダー（~/dotfiles/INBOX/bookmarks_analysis/2026-11-16）の作成だけで、承認が要るため止めています。このフォルダーを作ってよろしいですか？

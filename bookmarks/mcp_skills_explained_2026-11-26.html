@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP のスキルの説明（ブックマーク分析 13番）</title>
+<style>
+  /* ★2026-11-26 枠（カード）をやめた体裁。見出しの下線と番号だけで区切る */
+  body{margin:0;background:#fff;color:#222;line-height:1.8;
+    font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 60px;}
+  h1{font-size:1.5rem;margin:0 0 8px;}
+  h2{font-size:1.2rem;margin:32px 0 8px;padding-bottom:4px;border-bottom:1px solid #ccc;}
+  h3{font-size:1.02rem;margin:20px 0 4px;}
+  .meta{color:#555;font-size:.92rem;}
+  p{margin:4px 0;}
+  ol,ul{margin:4px 0;padding-left:1.6em;}
+  li{margin:3px 0;}
+  hr{border:none;border-top:1px solid #ddd;margin:28px 0;}
+  /* ★2026-11-26 専務指示：P1〜P3 は色の四角に白い太字（本文と同じ大きさ）で目立たせる */
+  .tag{display:inline-block;color:#fff;font-weight:700;font-size:1em;line-height:1.4;
+    padding:0 7px;border-radius:4px;margin-right:6px;}
+  .p1{background:#d0392b;} .p2{background:#d9822b;} .p3{background:#2e6db4;}
+  a{color:#2e6db4;}
+  code{background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:.92em;}
+  footer{margin-top:40px;color:#888;font-size:.82rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>MCP のスキルの説明（ブックマーク分析 13番）</h1>
+<div class="meta"><strong>作成日：2026-11-26</strong></div>
+<div class="meta"><strong>元の項目：ブックマーク分析レポート 2026-11-26 の13番「MCP サーバーがスキル（手順書）を配れるようになった（公開ベータ）」</strong></div>
+<h2>1. 結論</h2>
+<ol>
+<li>11/24 から、MCP サーバー（＝Claude に外のサービスをつなぐ仕組み）が、使い方の手順書（＝スキル）を一緒に配れるようになりました
+</li>
+<li>ご契約の Max では最初からオンで、この PC の Claude Code（版 2.1.332）も使える条件を満たしています
+</li>
+<li>ただし今は、この PC につないでいる12のサービスのどれも手順書を配っていません。専務の毎日の操作は変わりません
+</li>
+<li>今は設定を変える必要はありません。手順書を配るサービスが出たら、止めるか毎回聞かせるかを伺います
+</li></ol>
+<h2>2. 何が変わったか</h2>
+<ol>
+<li>これまでサービスが Claude に渡せたのは「できる操作の一覧と、その短い説明」だけでした
+</li>
+<li>そのため、何段階もある作業の進め方は、利用者が手順書を別に作って入れる必要がありました（専務の環境の「ブックマーク分析」の手順書と同じもの）
+</li>
+<li>11/24 からは、サービスの側が手順書を用意し、つないだだけで Claude が使えるようになりました
+</li>
+<li>手順書は、サービスの更新に合わせて自動で新しくなります。利用者が入れ直す作業はありません
+</li></ol>
+<h2>3. しくみ（どう動くか）</h2>
+<ol>
+<li>サービスにつなぐと、Claude は手順書の名前と短い説明だけを受け取ります
+</li>
+<li>作業に要ると Claude が判断したときだけ、手順書の中身を読み込みます。使わない手順書は読まないため、Claude の記憶の枠を圧迫しません
+</li>
+<li>手順書の名前は「サービス名:手順書名」で、Claude Code の入力欄で「/」を押すと一覧に出ます
+</li>
+<li>利用者が名前を打って使うことも、「○○を使って」と頼むこともできます
+</li>
+<li>1つのサービスが配れる手順書は最大100件です
+</li>
+<li>この仕組みは MCP の公開の決まり（拡張「Skills」）の一部で、Claude 以外のアプリでも使えます
+</li></ol>
+<h2>4. 実際の使用例（公式の発表）</h2>
+<ol>
+<li>Shopify：ネットショップの店づくりと更新を、最初から最後まで Claude が進める
+</li>
+<li>HubSpot（顧客管理のサービス）：契約した会社の初期設定を、Claude の中で進める
+</li>
+<li>Atlassian（社内の課題管理・文書のサービス）：会社の中の情報を使って、分析や業務の見直しを手伝う
+</li>
+<li>Carta（株式の管理のサービス）：上げた書類から株式の発行の書類を作る（近く開始）
+</li></ol>
+<h2>5. この PC の今の状況（確認済み）</h2>
+<ol>
+<li>Claude Code の版は 2.1.332 で、必要な版（2.1.331 以上）を満たしています
+</li>
+<li>使っている Claude のモデル（Opus 5.5）も条件を満たしています
+</li>
+<li>つないでいるサービスは12です（Google の Drive・Gmail・カレンダー・ドキュメント・スプレッドシート・スライド、Claude Docs、Discord、jina＝ウェブ検索、context7＝説明書の検索、basic-memory＝記憶、playwright＝ブラウザ操作）
+</li>
+<li>この会話で使える手順書の一覧に「サービス名:手順書名」の物は1つもなく、どのサービスもまだ手順書を配っていません
+</li>
+<li>手順書の読み込みを止める・毎回聞かせる設定は、まだ入れていません
+</li>
+<li>毎週火曜0時のブックマーク収集は、画面を開かずに動かす方法（claude -p）で動いており、この方法では手順書は使われません
+</li></ol>
+<h2>6. 承認のしくみ</h2>
+<ol>
+<li>この PC の Claude Code は「auto」のモードで動いています。このモードでは手順書を読み込むときに確認が出ず、Claude Code の安全判定が読み込んでよいかを決めます
+</li>
+<li>公式の説明では、安全判定は手順書の中身を読まずに判断します
+</li>
+<li>確認が出るモードで「この版を許可」を選ぶと、サービスが手順書を書き換えるまで確認が出なくなります
+</li>
+<li>手順書の中に書かれたパソコンの命令は、そのまま動きません。手順書に「この操作は確認なしで行ってよい」と書かれていても、Claude Code はその許しを与えません
+</li>
+<li>手順書を読んだあとに Claude がファイルを書き換える・命令を動かすときは、今までどおり書き換え前の確認（approval-gate）が働きます
+</li></ol>
+<h2>7. 選べる設定（公式の説明）</h2>
+<ol>
+<li>あるサービスの手順書をすべて止める：deny に <code>Skill(mcp__サービス名__*)</code>
+</li>
+<li>ある手順書だけ止める：deny に <code>Skill(サービス名:手順書名)</code>
+</li>
+<li>手順書と操作の両方を止める：deny に <code>mcp__サービス名</code>
+</li>
+<li>読み込むたびに確認を出す（auto のモードでも）：ask に <code>Skill(mcp__サービス名__*)</code>
+</li>
+<li>確認なしで全部の版を使う：allow に <code>Skill(mcp__サービス名__*)</code>。claude.ai でつないだサービス（Google の6つと Claude Docs）には使えません
+</li></ol>
+<ul>
+<li>設定は Claude Code の <code>/permissions</code> で足せます
+</li></ul>
+<h2>8. 注意点</h2>
+<ol>
+<li>公式の注意：手順書は Claude にプログラムを動かすよう指示できます。サービスはいつでも手順書を書き換えられます。信頼できるサービスだけをつないでください
+</li>
+<li>Anthropic が中身を検査するのは、claude.ai の一覧から入れた他社のサービスの手順書だけです
+</li>
+<li>この PC で命令（claude mcp add）で入れた jina・context7・basic-memory・playwright の手順書は、検査されません
+</li>
+<li>手順書に悪意のある指示を混ぜて Claude を操る手口（＝プロンプトインジェクション）への注意が、公式と解説記事の両方に書かれています
+</li>
+<li>公開ベータのため、Anthropic が一部のサービスの手順書を止めている場合があります
+</li></ol>
+<h2>9. まだ確かめていない点</h2>
+<ol>
+<li>12のサービスのうち、どれがいつ手順書を配り始めるか（各サービスの発表を待つ。配り始めると「/」の一覧に出る）
+</li>
+<li>Windows の PC（miryo）の Claude Code の版（2.1.331 以上なら同じく使える。確かめ方＝Windows の PC で <code>claude --version</code>）
+</li>
+<li>Windows の PC の Claude Desktop で、手順書がどこまで使えるか（公式の説明では、Claude Desktop の中で Claude Code を開いた場合も使えるが、Claude Desktop の側でつないだサービスの手順書は使えない。実際の画面は未確認）
+</li></ol>
+<h2>10. 根拠にした資料</h2>
+<ol>
+<li>公式の発表「MCP servers can now ship skills, run tasks, and more with Claude」（claude.com/resources/articles/skills-over-mcp-tasks-and-more）
+</li>
+<li>公式ドキュメント「Connect Claude Code to tools via MCP」の「Use skills from MCP servers」（code.claude.com/docs/en/mcp）
+</li>
+<li>公式ドキュメント「Extend Claude with skills」の「Skills from MCP servers」（code.claude.com/docs/en/skills）
+</li>
+<li>MCP の公開の決まり「Skills」（modelcontextprotocol.io/extensions/skills/overview）
+</li>
+<li>解説記事：Medium「Claude Turned On Skills over MCP Nov 24」（auto のモードで確認なしに読み込まれる点）。有料部分は読めていません
+</li>
+<li>この PC の状況：Claude Code の版・つないでいるサービスの一覧・許可の設定・毎週の収集の起動方法を、この PC で確かめました
+</li>
+<li>A-5 の記事（@Layton_Gott、11/24 の発表まとめ）
+</li></ol>
+<footer>Xブックマーク週次分析 ／ x-bookmark-analyze</footer>
+</div>
+</body>
+</html>

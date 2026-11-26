@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アプリ化の説明（ブックマーク分析 1番）</title>
+<style>
+  /* ★2026-11-26 枠（カード）をやめた体裁。見出しの下線と番号だけで区切る */
+  body{margin:0;background:#fff;color:#222;line-height:1.8;
+    font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 60px;}
+  h1{font-size:1.5rem;margin:0 0 8px;}
+  h2{font-size:1.2rem;margin:32px 0 8px;padding-bottom:4px;border-bottom:1px solid #ccc;}
+  h3{font-size:1.02rem;margin:20px 0 4px;}
+  .meta{color:#555;font-size:.92rem;}
+  p{margin:4px 0;}
+  ol,ul{margin:4px 0;padding-left:1.6em;}
+  li{margin:3px 0;}
+  hr{border:none;border-top:1px solid #ddd;margin:28px 0;}
+  /* ★2026-11-26 専務指示：P1〜P3 は色の四角に白い太字（本文と同じ大きさ）で目立たせる */
+  .tag{display:inline-block;color:#fff;font-weight:700;font-size:1em;line-height:1.4;
+    padding:0 7px;border-radius:4px;margin-right:6px;}
+  .p1{background:#d0392b;} .p2{background:#d9822b;} .p3{background:#2e6db4;}
+  a{color:#2e6db4;}
+  code{background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:.92em;}
+  footer{margin-top:40px;color:#888;font-size:.82rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>アプリ化の説明（ブックマーク分析 1番）</h1>
+<div class="meta"><strong>作成日：2026-11-26</strong></div>
+<div class="meta"><strong>元の項目：ブックマーク分析レポート 2026-11-26 の1番「Windows の PC で、期日を知らせるアプリを1つ作って入れる」</strong></div>
+<h2>1. 何をする提案か</h2>
+<ol>
+<li>Claude に作らせた入力画面や計算画面（＝アーティファクト）を、Windows のパソコンに普通のアプリとして入れる機能が 11/24 に始まりました（ベータ・追加料金なし）
+</li>
+<li>1番は、この機能で「期日を登録すると、前日と当日に通知で知らせてくれるアプリ」を1つ作って入れる提案です
+</li>
+<li>例：原料の発注日・取引先への支払日・契約の更新日・役所への届出の期限
+</li>
+<li>これまでは、Claude に作らせた画面は会話の中にしか無く、使うたびに会話を探して開く必要がありました
+</li></ol>
+<h2>2. しくみ（どう動くか）</h2>
+<ol>
+<li>入れたアプリは、Claude Desktop が開く専用の窓です。アプリの中身は Claude 側にあり、パソコンに入るのは起動用の小さなファイル（約600KB）だけです（実際に試した記事・Mac）
+</li>
+<li>そのため、使うときは Claude Desktop が動いていて、サインイン済みで、インターネットにつながっている必要があります（公式ヘルプ）
+</li>
+<li>登録した期日は、アプリの保存場所（Claude 側）に残ります。専務だけが見る「個人用」と、共有した人も見る「共有用」を選べ、最大 100MB まで入ります（公式ヘルプ「アーティファクト」）
+</li>
+<li>元の画面を Claude に頼んで直すと、入れたアプリも自動で新しくなります。直したあとは許可をもう一度聞かれます（公式ヘルプ）
+</li>
+<li>Google カレンダーなど、claude.ai につないだサービスも使えます。最初に使うときに「何を読むか」の確認が出て、許可した分だけ使います（公式ヘルプ）
+</li></ol>
+<h2>3. できあがると、どうなるか</h2>
+<ol>
+<li>スタートメニューの「Claude Apps」と、デスクトップのショートカットから開けます
+</li>
+<li>期日の前日と当日の朝9時に、Windows の通知が画面右下に出ます
+</li>
+<li>タスクトレイ（画面右下）にアイコンが残り、窓を閉じても動き続けます。止めるときはアイコンの「Exit」を押します
+</li>
+<li>通知は、ほかのアプリで作業している最中にも出ます
+</li></ol>
+<h2>4. 専務の毎日の操作</h2>
+<ol>
+<li>朝、パソコンを付けて Claude Desktop を開いておく（アプリはその上で動く）
+</li>
+<li>新しい期日ができたら、アプリを開いて名前・金額・日付を入れる
+</li>
+<li>前日と当日に通知が出たら、内容を見て手続きをする
+</li>
+<li>済んだら、アプリで「済み」を押して一覧から外す
+</li></ol>
+<h2>5. 入れるまでの手順</h2>
+<ol>
+<li>Windows の PC で Claude Desktop を更新する（左上の ☰ →「Help」→「Check for Updates」。6.28899.0 以降が必要）
+</li>
+<li>Claude Desktop の会話に、下の依頼文を貼って送る
+</li>
+<li>右側にできた画面で、登録・並び替え・済みの動きを試す
+</li>
+<li>画面の題名のメニュー（または右クリック、または「Share」）から「Install as app」→「Install」を押す
+</li>
+<li>確認の画面には「ファイルに触れず、プログラムも動かさない（許可した場合を除く）」と出る
+</li>
+<li>通知とタスクトレイの許可を聞かれたら「Allow」、Full access（ファイルの読み書きやプログラムの実行）は「Don&#x27;t allow」にする
+</li>
+<li>許可はあとから変えられる（アプリの題名の部分を右クリック →「Permissions」）
+</li></ol>
+<h2>6. 依頼文の例</h2>
+<ol>
+<li>会社のお金と手続きの期日を見張るアプリを作ってください
+</li>
+<li>名前・金額・日付・種類（発注・支払い・更新・届出）で登録できるようにする
+</li>
+<li>期日が近い順に並べ、7日以内の物は目立つ色にする
+</li>
+<li>前日の朝9時と当日の朝9時に、パソコンの通知で知らせる
+</li>
+<li>タスクトレイにアイコンを置き、窓を閉じても通知が届くようにする
+</li>
+<li>済んだ物は「済み」にして一覧から外せるようにする
+</li>
+<li>毎月決まった日の支払いは、くり返しで登録できるようにする
+</li>
+<li>登録した内容は個人用の保存場所に残す
+</li>
+<li>メールの送信やファイルの変更はしない、見るだけ・知らせるだけのアプリにする
+</li>
+<li>できあがったら、アプリとして入れるボタンも画面に付ける
+</li></ol>
+<h2>7. 費用と利用枠</h2>
+<ol>
+<li>追加の料金はかかりません（Max のご契約に含まれる）
+</li>
+<li>アプリを作るとき、アプリが Claude に頼むときは、ご契約の利用枠を使います
+</li>
+<li>期日の一覧と通知だけなら Claude に頼む処理は無く、利用枠はほとんど使わない見込みです（推測）
+</li></ol>
+<h2>8. 注意点（公式ヘルプで確認済み）</h2>
+<ol>
+<li>この Linux の PC では使えません。Windows か Mac の Claude Desktop だけです
+</li>
+<li>ご契約は Max のため、管理者の設定は要りません
+</li>
+<li>課長などと共有すると、課長の画面には「専務以外が作ったアプリ」として警告つきの確認が出ます。Full access は許可できません
+</li>
+<li>共有したアプリを課長が使うときは、課長自身の Claude のアカウントと利用枠を使います
+</li>
+<li>Docs・Sheets・Slides の型から作った物はアプリにできません
+</li>
+<li>Anthropic はアプリを入れる前に審査しません。Full access は自分で作った物にだけ許します
+</li></ol>
+<h2>9. まだ確かめていない点</h2>
+<ol>
+<li>Windows の PC の Claude Desktop の版（手順1の画面で分かる）
+</li>
+<li>パソコンが眠っている間の通知の扱い（公式ヘルプに記載なし。前日9時にパソコンが付いているかで変わる見込み）
+</li>
+<li>Windows で実際に試した報告（見つけた検証記事は Mac だけ）
+</li>
+<li>この Linux の PC の Claude Code で作った画面を、Windows の Claude Desktop で開いてアプリにできるか（公式ヘルプは「Claude Desktop の画面で開く」とだけ書く）
+</li></ol>
+<h2>10. 根拠にした資料</h2>
+<ol>
+<li>公式ヘルプ「Install an artifact as an app」（support.claude.com/en/articles/18516354）
+</li>
+<li>公式の発表「Turn artifacts into Mac and Windows apps」（claude.com/resources/articles/install-as-app）
+</li>
+<li>公式ヘルプ「What are artifacts and how do I use them?」（保存場所・共有・Claude Code との関係）
+</li>
+<li>実際に試した記事：stacktr.ee「Claude Install as app」（11/25 に Mac で試した結果）
+</li>
+<li>解説記事：ZDNET・Notebookcheck・justinmckelvey.com（使えるご契約と許可のしくみ）
+</li>
+<li>A-1 の記事（使い方の例）、A-7 の公式動画（入れるときの確認画面）
+</li></ol>
+<footer>Xブックマーク週次分析 ／ x-bookmark-analyze</footer>
+</div>
+</body>
+</html>
