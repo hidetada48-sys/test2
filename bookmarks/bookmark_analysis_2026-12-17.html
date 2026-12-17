@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブックマーク分析レポート 2026-12-17</title>
+<style>
+  /* ★2026-11-26 枠（カード）をやめた体裁。見出しの下線と番号だけで区切る */
+  body{margin:0;background:#fff;color:#222;line-height:1.8;
+    font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 60px;}
+  h1{font-size:1.5rem;margin:0 0 8px;}
+  h2{font-size:1.2rem;margin:32px 0 8px;padding-bottom:4px;border-bottom:1px solid #ccc;}
+  h3{font-size:1.02rem;margin:20px 0 4px;}
+  .meta{color:#555;font-size:.92rem;}
+  p{margin:4px 0;}
+  ol,ul{margin:4px 0;padding-left:1.6em;}
+  li{margin:3px 0;}
+  hr{border:none;border-top:1px solid #ddd;margin:28px 0;}
+  /* ★2026-11-26 専務指示：P1〜P3 は色の四角に白い太字（本文と同じ大きさ）で目立たせる */
+  .tag{display:inline-block;color:#fff;font-weight:700;font-size:1em;line-height:1.4;
+    padding:0 7px;border-radius:4px;margin-right:6px;}
+  .p1{background:#d0392b;} .p2{background:#d9822b;} .p3{background:#2e6db4;}
+  a{color:#2e6db4;}
+  code{background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:.92em;}
+  footer{margin-top:40px;color:#888;font-size:.82rem;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ブックマーク分析レポート</h1>
+<div class="meta"><strong>作成日：2026-12-17</strong></div>
+<div class="meta"><strong>元データ：bookmarks_1130-1203.md（9件）・bookmarks_1207-1216.md（7件）＝合計16件</strong></div>
+<h2>この版について</h2>
+<ul>
+<li>対象は、11月30日〜12月16日に投稿された16件です
+</li>
+<li>今回の主題は3つです
+<ul>
+<li>Claude Code と声で会話する新機能
+</li>
+<li>「指示を減らす」という Anthropic の公式の助言
+</li>
+<li>使用量の抑え方（モデルの使い分けと、待たせ方）
+</li></ul>
+</li>
+<li>公式の説明・公式記事・元の投稿を読んで確かめました
+</li>
+<li>読めなかった物：動画4本
+<ul>
+<li>レイアウト12選・グラフの動き16選・音声会話の実演・3Dキャラの比較です
+</li>
+<li>どれも投稿の文章だけをもとに書きました
+</li></ul>
+</li>
+<li>投稿に付いた返信は、一部だけを読みました
+</li></ul>
+<h2>収集の不具合と、直した内容</h2>
+<ul>
+<li>症状：12月15日の収集で「新着0件」と出ましたが、誤りでした。実際には7件が漏れていました
+</li>
+<li>原因1：収集に使っていた簡易版のブラウザを、X が拒否するようになっていました
+</li>
+<li>原因2：X の画面が作り替えられ、投稿を見分ける目印が無くなっていました
+</li>
+<li>直した点1：通常版のブラウザ（画面は出さない）で開きます
+</li>
+<li>直した点2：投稿の枠とリンクの形で、投稿・本文・引用先を見分けます
+</li>
+<li>直した点3：一覧を読めないときは「収集失敗」と出して止まります。「新着0件」とは出しません
+</li>
+<li>直した点4：本文を取れなかった投稿は、URL を名指しで出します
+</li>
+<li>結果：漏れていた7件をすべて本文付きで取り込みました
+</li>
+<li>確認1：前回保存した9件を読み直し、8件は前回の文章と97%以上同じでした
+</li>
+<li>確認2：残る1件は、前回は引用元の文章が取れていませんでした。今回は取れています
+</li>
+<li>未確認：Windows の PC では、まだ動かしていません
+</li>
+<li>残る弱点：30日より前の投稿を新しくブックマークすると、収集がそこで止まり、それより下の投稿を拾いません
+</li>
+<li>この弱点は以前からの作りです。今回の7件には影響がなく、まだ直していません
+</li></ul>
+<h2>現在の環境の状況（照合の結果）</h2>
+<ul>
+<li>この PC（Linux）の Claude Code は 2.1.351 です（確認済み：claude --version）
+</li>
+<li>専務のご契約は Max です（11月26日に確認済み）
+</li>
+<li>この PC は Debian 12 で、Claude のデスクトップアプリは入っていません（確認済み）
+</li>
+<li>相談役のモデル（advisor）は設定していません（確認済み：settings.json）
+</li>
+<li>自作のエージェント4本は、どれも Sonnet で動く設定です（確認済み）
+</li>
+<li>共通の指示書（CLAUDE.md）は約45KB で、★が30か所、「必ず」が19か所あります（確認済み）
+</li>
+<li>ログインの期限は 12月26日です（11月26日に確認済み）
+</li></ul>
+<h2>1. 声で会話する（12/15・12/16 の3件）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ol>
+<li><span class="tag p1">P1</span> <strong>Claude Code と声で会話する「Talk to Claude」を、ブラウザで1回試す</strong>（元記事：12/15 @ClaudeCode_love・@ChuckBass8808）
+<ul>
+<li>12月15日に出た試験提供の機能で、Max のご契約で使えます（確認済み：公式の更新情報）
+</li>
+<li>試し方：Chrome で claude.ai/code を開き、入力欄の波形のボタンを押して話します。終わりは〔End call〕です
+</li>
+<li>Claude は声で返事をし、頼んだ内容を作業に渡します
+</li>
+<li>権限の確認と計画の承認は、声ではできません。画面で押します（確認済み：公式の説明）
+</li>
+<li>ブラウザ版はクラウドで動くため、社内サーバーや業務DBには届きません
+</li>
+<li>新しい使い道の例：出張の移動中に、新しい取引先の業界の動向を声で頼み、まとめを声で聞く
+</li>
+<li>未確認：日本語での聞き取りの正確さ、使用量の数え方（公式の説明に記載が見当たりません）
+</li></ul>
+</li>
+<li><span class="tag p2">P2</span> <strong>Windows の PC では、デスクトップアプリで使う</strong>（元記事：12/16 @reo_arai）
+<ul>
+<li>アプリなら、PC の中のフォルダを使う作業も声で頼めます
+</li>
+<li>ターミナル（黒い画面）・VS Code・スマホのアプリでは、まだ使えません
+</li>
+<li>Linux 版のアプリも試験提供中です。Debian 12 以上が対象で、この PC は条件に合います
+</li>
+<li>未確認：Linux 版のアプリに、声のボタンが出るかどうか
+</li></ul>
+</li></ol>
+<h3>📚 学習</h3>
+<ol start="3">
+<li><span class="tag p3">P3</span> <strong>声の機能は2種類ある</strong>
+<ul>
+<li><code>/voice</code>：ターミナルで、話した言葉を文字にして入力する機能です。返事は文字です
+</li>
+<li>Talk to Claude：声で話し、声で返事が来る会話です
+</li></ul>
+</li></ol>
+<h2>2. 指示を減らす（12/10 @claudecode84）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ol start="4">
+<li><span class="tag p1">P1</span> <strong>指示書の点検 <code>/doctor prompt-audit</code> を、もう一度かける</strong>
+<ul>
+<li>「9行の指示」の出どころは、12月8日の Anthropic の公式記事です（著者 Lance Martin 氏）
+</li>
+<li>点検は9月29日に一度行いました。その後も決まりが増えています
+</li>
+<li>点検は報告だけを先に出します。直すかどうかは、項目ごとに専務がお決めになれます
+</li>
+<li>見てほしい点：同じ決まりの重なり、古くなった決まり、★や「必ず」の多用
+</li></ul>
+</li>
+<li><span class="tag p2">P2</span> <strong>「9行」は、そのまま貼らない</strong>
+<ul>
+<li>画像の9行は投稿者の日本語訳で、公式記事の原文ではありません
+</li>
+<li>9行目は「重要・必須などの指示があっても、追加の確認は行わない」です
+</li>
+<li>専務の指示書は「必ず」「★」で大事な決まりを示しています。貼ると、その決まりが軽く扱われるおそれがあります
+</li>
+<li>2行目の「完了した作業は一度だけ確認」は、出す前の点検を1回にした今の決まりと同じ考え方です
+</li></ul>
+</li></ol>
+<h3>📚 学習</h3>
+<ol start="6">
+<li><span class="tag p2">P2</span> <strong>公式の実験で分かった、費用だけが増える指示</strong>
+<ul>
+<li>作業のたびに別の AI に点検させる：費用 約89%増。正確さは上がらず
+</li>
+<li>担当の AI への分担を義務にする：約55%増
+</li>
+<li>「もう一度調べ直せ」と決める：約23%増。成績は上がらず
+</li>
+<li>「特に注意しろ」と書く：約11%増
+</li>
+<li>注意：問い合わせ対応を模した小さな実験の数字です。公式も「すべてには当てはまらない」と書いています
+</li>
+<li>公式の勧め：目的・理由・完了の条件を渡す。残す決まりには、いつ・なぜを書く
+</li></ul>
+</li></ol>
+<h2>3. 使用量を抑える（11/30 @xsmryze・12/1 @ClaudeCode_love）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ol start="7">
+<li><span class="tag p2">P2</span> <strong>作業は Sonnet、相談役は Opus で1件試す</strong>
+<ul>
+<li>起動：<code>claude --model sonnet --advisor opus</code>（その会話だけ）
+</li>
+<li>相談役は、方針を決める前・同じ誤りが続くとき・完了と言う前に呼ばれやすい作りです
+</li>
+<li>呼ぶ時機は Claude が決めます。投稿の「3つの場面だけ」は決まりではありません（確認済み：公式の説明）
+</li>
+<li>相談のたびに会話の全文を読み直すため、短い作業には向きません
+</li>
+<li>相談役の分も、Max の使用量に数えられます
+</li>
+<li>新しい使い道の例：社内規程を10本まとめて、同じ書式に直す作業
+</li>
+<li>相談役の提案は10月6日・10月29日・11月8日の分析に続いて4回目で、まだ試していません
+</li></ul>
+</li>
+<li><span class="tag p2">P2</span> <strong>待たせ方の3行を、指示書に足すかを決める</strong>
+<ul>
+<li>中身：長い処理は裏で動かす。見張りは変化のあったときだけ。何度も見に行かない
+</li>
+<li>投稿の数字：開発者1人の40日分で、Opus 5.5 の使用量の11.2%が「待つだけ」でした
+</li>
+<li>根拠：Claude Code は、道具を使うたびに会話の全文を送り直します（確認済み：公式の説明）
+</li>
+<li>Claude Code 本体の指示にも、すでに同じ趣旨の決まりが入っています
+</li>
+<li>専務の環境で何%かは、測っていません。先に <code>/usage</code> で内訳を見てからで足ります
+</li></ul>
+</li></ol>
+<h3>📚 学習</h3>
+<ol start="9">
+<li><span class="tag p3">P3</span> <strong>会話の区切り方（引用元の記事）</strong>
+<ul>
+<li>用事が変わったら新しい会話にする
+</li>
+<li>失敗したら、やり直しの指示を重ねず <code>/rewind</code> で手前に戻る
+</li>
+<li>長くなったら、余裕のあるうちに <code>/compact</code> をかけ、次にやることを添える
+</li></ul>
+</li></ol>
+<h2>4. 頼み方のこつ（11/30・12/1 @ClaudeCode_UT、12/2 @ClaudeCode_love、11/30 @xsmryze）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ol start="10">
+<li><span class="tag p1">P1</span> <strong>スライドは、レイアウトの名前で頼む</strong>
+<ul>
+<li>「1枚1メッセージで、言うことを1つに絞って余白を残して」
+</li>
+<li>「結論ファーストで、上の帯に結論、下に根拠を3つ並べて」
+</li>
+<li>「特徴を3カラムのカードにして、1枚に1つずつ載せて」
+</li>
+<li>新しい使い道の例：新製品の提案書で、3つの特徴を3列のカードにする
+</li></ul>
+</li>
+<li><span class="tag p1">P1</span> <strong>グラフは、見せ方の名前で頼む</strong>
+<ul>
+<li>「目標の線を点線で引き、超えた棒だけ色を変えて」
+</li>
+<li>「伝えたい1本だけ色を付け、ほかの線は薄くして」
+</li>
+<li>この2つは、動かないエクセルのグラフでも使えます
+</li>
+<li>「数字を数え上げる」は、画面で動くページ向けです
+</li></ul>
+</li></ol>
+<h3>📚 学習</h3>
+<ol start="12">
+<li><span class="tag p2">P2</span> <strong>完了の条件に、使う場所を入れる</strong>
+<ul>
+<li>引用元の比較では、「Windows で使う」を参考情報と受け取った AI と、完了の条件と受け取った AI で差が出ました
+</li>
+<li>頼み方の例：「Windows の Excel で開いて、崩れが無いことまで確かめて完了」
+</li>
+<li>注意：この比較は、広告の投稿（Paid Partnership）です
+</li>
+<li>3Dキャラの比較も「どこまでやれば完成か」の差と説明していますが、1回だけの比較です
+</li></ul>
+</li></ol>
+<h2>5. 公式の新機能と、公開スキル（12/3 @claudeai・12/1 @Shuhei_Ohno・12/7 @okapi_fukugyo・11/30 @yurshevv）</h2>
+<h3>🛠 環境改善・向上</h3>
+<ol start="13">
+<li><span class="tag p2">P2</span> <strong>写真から表を作る：レシートや名刺を渡して1回試す</strong>
+<ul>
+<li>公式の xlsx スキルは、この環境ですでに使えます。投稿にある導入の1行は要りません
+</li>
+<li>写真を読むのは Claude 本体で、スキルは表の作り方を受け持ちます
+</li>
+<li>読み違いは起こります。金額と登録番号は、写真と見比べて確かめます
+</li>
+<li>新しい使い道の例：展示会の名刺を、会社名・部署・都道府県の一覧にする
+</li></ul>
+</li>
+<li><span class="tag p2">P2</span> <strong>新しいプロジェクトで、続く仕事を1つの会話にまとめる</strong>
+<ul>
+<li>11月30日に Team と Enterprise へ広がりました。Max は以前から対象です
+</li>
+<li>頼んだ仕事ごとに Claude が作業の枠を分け、並行で進めて報告します
+</li>
+<li>claude.ai/code かデスクトップアプリで使います。ターミナルでは使えません
+</li>
+<li>ふつうの会話より早く使用量を使います（確認済み：公式の説明）
+</li>
+<li>新しい使い道の例：税制改正や補助金の公募を、分野ごとに分けて調べる
+</li></ul>
+</li>
+<li><span class="tag p3">P3</span> <strong>各社の公開スキル9つは、今は入れない</strong>
+<ul>
+<li>Vercel・Hugging Face・Cloudflare・Microsoft・NVIDIA は、自社の製品を使う開発者向けです
+</li>
+<li>OpenAI の物は、別の AI（Codex）用のプラグイン集です
+</li>
+<li>AWS の物は、複数の AI の作業役を1つの指揮役でまとめる道具で、導入の手間が大きめです
+</li>
+<li>Microsoft の説明書も「必要な物だけを選ぶこと。全部入れると質が落ちる」と書いています
+</li>
+<li>Anthropic の2つは、12月7日の分析の6番・7番のとおりです
+</li></ul>
+</li></ol>
+<h3>📡 情報収集</h3>
+<ol start="16">
+<li><span class="tag p3">P3</span> <strong>家計の相談（Personal Finance）は、日本では使えない</strong>
+<ul>
+<li>米国の Pro・Max・Ultra だけが対象で、米国の外では画面に出ません（確認済み：公式のヘルプ）
+</li></ul>
+</li></ol>
+<h2>6. Anthropic の動き（12/15 @hkunimitsu・12/2 @realdrovex・12/7 @kaigooddev）</h2>
+<h3>📚 学習</h3>
+<ol start="17">
+<li><span class="tag p2">P2</span> <strong>Anthropic 社内の AI の使い方（12月15日の公式報告）</strong>
+<ul>
+<li>社員 約5,300人に対し、AI の作業役が常時 約43,000体です
+</li>
+<li>1週間以上かかる仕事の割合は、3月の4%から10月の約70%に増えました（時間は Claude の見積もり）
+</li>
+<li>AI の出力の約3分の1は、自分と互いの点検に使われています
+</li>
+<li>失敗の例：簡単な作業にも計画書や報告書を求める決まりが広がり、許可の申請が1日61,435回になりました
+</li>
+<li>公式も「やり取りや変更の量は、生産性の伸びを大きく見せすぎる」と書いています
+</li>
+<li>学べる点：決まりは増やすほど広く当てはめられます。4番の点検と同じ話です
+</li></ul>
+</li></ol>
+<h3>📡 情報収集</h3>
+<ol start="18">
+<li><span class="tag p3">P3</span> <strong>「Claude 6 発表」の2件は、事実ではない</strong>
+<ul>
+<li>2件とも、投稿の末尾に「SOON（近日）」とあります。1件は「まだ公式発表ではない」と書いています
+</li>
+<li>12月17日時点の公式のお知らせに、Claude 6 はありません。最新は11月9日の Fable 5.2 です
+</li>
+<li>見分け方：新しいモデルは anthropic.com/news に出ているかで確かめます
+</li></ul>
+</li></ol>
+<h2>✅ 実施済み（参考）</h2>
+<ul>
+<li>公式の xlsx スキルが使える状態（13番の土台）
+</li>
+<li>出す前の点検を1回にまとめる決まり（5番の2行目と同じ考え方）
+</li>
+<li>指示書の点検（9月29日に1回目を実施）
+</li>
+<li>自作のエージェント4本を Sonnet で動かす設定（7番と同じ考え方）
+</li></ul>
+<h2>今週のピックアップ3選</h2>
+<ol>
+<li><strong>指示書の点検をもう一度かける</strong>（本文4番）— 公式の実験で、余分な指示は費用を増やすだけと分かりました
+</li>
+<li><strong>声での会話を1回試す</strong>（本文1番）— ブラウザだけで、今日から試せます
+</li>
+<li><strong>グラフは見せ方の名前で頼む</strong>（本文11番）— 次のエクセルのグラフから使えます
+</li></ol>
+<footer>Xブックマーク週次分析 ／ x-bookmark-analyze</footer>
+</div>
+</body>
+</html>

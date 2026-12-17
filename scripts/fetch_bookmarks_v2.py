@@ -120,7 +120,84 @@ def save_as_markdown(bookmarks, output_dir):
     return filepath
 
 
-# ===== Playwrightでブックマーク収集（v1から流用・簡略化） =====
+# ===== 画面の読み取り（2026-12 の X の画面変更に対応） =====
+# 部品の目印（data-testid）が画面から無くなったため、投稿の枠（article）とリンクの形で見分ける。
+# 引用された投稿は枠の中の枠（article article）に入るので、外側の枠だけを投稿として数える。
+
+class PageLayoutError(Exception):
+    """X の画面を読み取れないとき（新着0件と取り違えないために分ける）"""
+
+
+# 一覧にある投稿のリンク（/ユーザー名/status/番号）を、上から順に返す
+LIST_JS = """() => [...document.querySelectorAll('article')]
+    .filter(a => !a.parentElement.closest('article'))
+    .map(a => [...a.querySelectorAll('a[href*="/status/"]')].find(l => l.closest('article') === a))
+    .filter(l => l)
+    .map(l => l.getAttribute('href'))"""
+
+# 投稿のページから、本文・引用先・外部リンクを読み取る
+DETAIL_JS = """(id) => {
+    const main = [...document.querySelectorAll('article')].find(a =>
+        !a.parentElement.closest('article') &&
+        [...a.querySelectorAll('a[href]')].some(l =>
+            l.closest('article') === a && new RegExp('/(status|article)/' + id + '([/?]|$)').test(l.getAttribute('href'))));
+    if (!main) return null;
+    const own = sel => [...main.querySelectorAll(sel)].filter(e => e.closest('article') === main);
+
+    // 長文の記事は見出し（h1）から始まる。末尾の投稿時刻（例「14:21 · 2026年12月10日」）より後ろは除く
+    const title = own('h1')[0];
+    let type = 'tweet', text = '', body = null;
+    if (title) {
+        type = 'x_article';
+        const all = main.innerText;
+        text = all.slice(Math.max(all.indexOf(title.innerText), 0));
+        const end = text.search(/\\n[^\\n]*\\d{1,2}:\\d{2}[^\\n]* · [^\\n]*\\d{4}/);
+        if (end > 0) text = text.slice(0, end);
+    } else {
+        // 本文は言語の印（lang）が付いた欄。翻訳の表示中は印が無いので、リンクの外で一番長い欄を使う
+        const blocks = own('div[dir="auto"]').filter(e => !e.closest('a, button'));
+        body = blocks.find(e => e.hasAttribute('lang')) ||
+            blocks.sort((x, y) => y.innerText.length - x.innerText.length)[0] || null;
+        text = body ? body.innerText : '';
+    }
+
+    const quote = own('a[href*="/status/"]').find(l => l.parentElement.getAttribute('role') === 'link');
+    const card = type === 'tweet' && own('a[href^="http"]').find(l =>
+        !(body && body.contains(l)) && !/(^|\\.)(x|twitter)\\.com$/.test(new URL(l.href).hostname));
+    return {
+        type, text: text.trim(),
+        quote: quote ? quote.getAttribute('href') : '',
+        card: card ? card.href : '',
+    };
+}"""
+
+
+def date_from_id(tweet_id):
+    """投稿の番号から投稿日時（UTC）を計算する（画面の日付は「12月16日」までで、時刻が無いため）"""
+    return datetime.fromtimestamp(((int(tweet_id) >> 22) + 1288834974657) / 1000, tz=timezone.utc)
+
+
+def read_post(page, url):
+    """投稿のページを開いて、本文・引用先・外部リンクを返す（読み取れなければ None）"""
+    tweet_id = re.search(r'/status/(\d+)', url).group(1)
+    page.goto(url, wait_until='domcontentloaded', timeout=30000)
+    page.wait_for_selector('article', timeout=15000)
+
+    # 自動で翻訳されているときは、原文に戻す（「さらに表示」があれば開く）
+    main = page.locator(f'article:has(a[href*="/{tweet_id}"])').first
+    for label in ('原文を表示', 'Show original', 'さらに表示', 'Show more'):
+        button = main.get_by_role('button', name=label, exact=True)
+        if button.count() > 0:
+            try:
+                button.first.click(timeout=3000)
+                button.first.wait_for(state='hidden', timeout=3000)
+            except Exception:
+                pass
+
+    return page.evaluate(DETAIL_JS, tweet_id)
+
+
+# ===== Playwrightでブックマーク収集 =====
 
 def fetch_bookmarks(config, processed_ids, max_bookmarks=None, from_date=None, to_date=None):
     """未処理のブックマークを取得して返す
@@ -158,7 +235,8 @@ def fetch_bookmarks(config, processed_ids, max_bookmarks=None, from_date=None, t
         if os.path.exists(remote_chromium):
             browser = p.chromium.launch(headless=True, executable_path=remote_chromium)
         else:
-            browser = p.chromium.launch(headless=True)
+            # 簡易版（headless shell）は X に拒否される（403）ため、通常版を画面なしで使う
+            browser = p.chromium.launch(headless=True, channel='chromium')
         context = browser.new_context(
             storage_state=session_file,
             viewport={'width': 1280, 'height': 900},
@@ -176,59 +254,37 @@ def fetch_bookmarks(config, processed_ids, max_bookmarks=None, from_date=None, t
                 browser.close()
                 sys.exit(1)
 
-            print("ログイン確認OK。ブックマーク収集中...")
-
+            # 投稿の枠が1つも読めないのは画面の変更か拒否。新着0件として終わらせない
             try:
-                page.wait_for_selector('[data-testid="tweet"]', timeout=15000)
-            except Exception:
-                pass
+                page.wait_for_function(f"() => ({LIST_JS})().length > 0", timeout=30000)
+            except PlaywrightTimeout:
+                raise PageLayoutError(f"ブックマークの一覧を読み取れません（{page.url}）")
+
+            print("ログイン確認OK。ブックマーク収集中...")
 
             seen_ids = set()
             prev_seen = 0
             scroll_attempts = 0
-            max_scrolls = 30
+            max_scrolls = 10  # 新しい投稿が続けて出てこない回数の上限
             reached_cutoff = False
 
             while scroll_attempts < max_scrolls and not reached_cutoff and \
                     (max_bookmarks is None or len(bookmarks) < max_bookmarks):
-                tweets = page.locator('[data-testid="tweet"]').all()
+                hrefs = page.evaluate(LIST_JS)
 
-                for tweet_elem in tweets:
+                for href in hrefs:
                     try:
-                        link = tweet_elem.locator('a[href*="/status/"]').first
-                        href = link.get_attribute('href', timeout=2000)
-                        if not href:
-                            continue
-
-                        match = re.search(r'/status/(\d+)', href)
+                        match = re.match(r'(?:https://x\.com)?/([^/]+)/status/(\d+)', href)
                         if not match:
                             continue
-                        tweet_id = match.group(1)
+                        tweet_username, tweet_id = match.groups()
 
                         if tweet_id in seen_ids:
                             continue
                         seen_ids.add(tweet_id)
 
-                        # ユーザー名取得
-                        try:
-                            user_link = tweet_elem.locator('a[href^="/"][href*="status"]').first
-                            user_href = user_link.get_attribute('href', timeout=2000)
-                            username_match = re.match(r'/([^/]+)/status/', user_href or '')
-                            tweet_username = username_match.group(1) if username_match else 'unknown'
-                        except Exception:
-                            tweet_username = 'unknown'
-
-                        # 日時取得
-                        dt = None
-                        tweet_date = ''
-                        try:
-                            time_elem = tweet_elem.locator('time').first
-                            tweet_date_raw = time_elem.get_attribute('datetime', timeout=2000) or ''
-                            if tweet_date_raw:
-                                dt = datetime.fromisoformat(tweet_date_raw.replace('Z', '+00:00'))
-                                tweet_date = dt.strftime('%Y-%m-%d %H:%M:%S')
-                        except Exception:
-                            pass
+                        dt = date_from_id(tweet_id)
+                        tweet_date = dt.strftime('%Y-%m-%d %H:%M:%S')
 
                         # 停止判定
                         if dt:
@@ -271,7 +327,13 @@ def fetch_bookmarks(config, processed_ids, max_bookmarks=None, from_date=None, t
                 print(f"  収集済み: {len(bookmarks)}件 (確認: {len(seen_ids)}件)", end='\r')
 
                 page.evaluate("window.scrollBy(0, window.innerHeight * 0.8)")
-                time.sleep(2.5)
+                # 次の投稿が読み込まれるまで待つ（増えなければ次へ進む）
+                try:
+                    page.wait_for_function(
+                        f"last => ({LIST_JS})().at(-1) !== last",
+                        arg=hrefs[-1] if hrefs else None, timeout=3000)
+                except PlaywrightTimeout:
+                    pass
 
                 new_seen = len(seen_ids)
                 if new_seen == prev_seen:
@@ -290,160 +352,57 @@ def fetch_bookmarks(config, processed_ids, max_bookmarks=None, from_date=None, t
                 try:
                     tweet_id = bookmark['id']
                     print(f"  [{i+1}/{len(new_bookmarks)}] {bookmark['url']}", end='\r')
-                    page.goto(bookmark['url'], wait_until='domcontentloaded', timeout=30000)
-
-                    try:
-                        page.wait_for_selector('article', timeout=15000)
-                    except Exception:
+                    post = read_post(page, bookmark['url'])
+                    if not post:
                         continue
-                    time.sleep(2)
-
-                    # 「もっと見る」展開
-                    try:
-                        show_more = page.locator('[data-testid="tweet-text-show-more-link"]')
-                        if show_more.count() > 0:
-                            show_more.first.click()
-                            time.sleep(2)
-                    except Exception:
-                        pass
-
-                    # 投稿種別判定
-                    post_type = page.evaluate("""() => {
-                        if (document.querySelector('[data-testid="twitterArticleReadView"]')) return 'x_article';
-                        if (document.querySelector('[data-testid="tweetText"]')) return 'tweet';
-                        return 'unknown';
-                    }""")
-
-                    text = ''
-                    article_full_text = ''
-
-                    if post_type == 'x_article':
-                        text = page.evaluate("""() => {
-                            const view = document.querySelector('[data-testid="twitterArticleReadView"]');
-                            return view ? view.innerText : '';
-                        }""")
-                    elif post_type == 'tweet':
-                        article_full_text = page.evaluate(f"""() => {{
-                            const articles = document.querySelectorAll('article');
-                            for (const article of articles) {{
-                                if (!article.innerHTML.includes('{tweet_id}')) continue;
-                                return article.innerText;
-                            }}
-                            return document.querySelector('article')?.innerText || '';
-                        }}""")
-                        tweet_text_only = page.evaluate(f"""() => {{
-                            const articles = document.querySelectorAll('article');
-                            for (const article of articles) {{
-                                if (!article.innerHTML.includes('{tweet_id}')) continue;
-                                const tweetText = article.querySelector('[data-testid="tweetText"]');
-                                if (tweetText) return tweetText.innerText;
-                            }}
-                            return '';
-                        }}""")
-                        text = tweet_text_only or article_full_text
-
-                    if text and len(text) >= 30:
-                        bookmark['text'] = text
+                    bookmark['text'] = post['text']
 
                     # 引用ツイート取得
-                    if article_full_text and '引用' in article_full_text:
+                    if post['quote']:
                         try:
-                            current_url = page.url
-                            lines_after_quote = article_full_text.split('引用\n', 1)
-                            quoted_title = ''
-                            if len(lines_after_quote) > 1:
-                                after_article_marker = False
-                                for line in lines_after_quote[1].split('\n'):
-                                    line = line.strip()
-                                    if line in ('記事', 'X 記事'):
-                                        after_article_marker = True
-                                        continue
-                                    if len(line) > 10 and not line.startswith('@') and not line.startswith('·'):
-                                        if after_article_marker or not quoted_title:
-                                            quoted_title = line
-                                        if after_article_marker:
-                                            break
+                            quoted_url = 'https://x.com' + post['quote']
+                            print(f"\n    → 引用ツイート: {quoted_url[:60]}", end='')
+                            quoted = read_post(page, quoted_url)
+                            if quoted and len(quoted['text']) >= 30:
+                                bookmark['text'] += f"\n\n--- 引用ツイート ({quoted_url}) ---\n" + quoted['text']
+                        except Exception as e:
+                            print(f"\n    引用ツイートを取得できません: {type(e).__name__}", end='')
 
-                            if quoted_title:
-                                try:
-                                    with page.expect_navigation(timeout=8000):
-                                        page.get_by_text(quoted_title, exact=False).first.click()
-                                    quoted_url = page.url
-                                    if quoted_url != current_url and ('x.com' in quoted_url or 'twitter.com' in quoted_url):
-                                        print(f"\n    → 引用ツイート: {quoted_url[:60]}", end='')
-                                        page.wait_for_selector('article', timeout=10000)
-                                        time.sleep(2)
-
-                                        q_post_type = page.evaluate("""() => {
-                                            if (document.querySelector('[data-testid="twitterArticleReadView"]')) return 'x_article';
-                                            if (document.querySelector('[data-testid="tweetText"]')) return 'tweet';
-                                            return 'unknown';
-                                        }""")
-                                        if q_post_type == 'x_article':
-                                            q_text = page.evaluate("""() => {
-                                                const view = document.querySelector('[data-testid="twitterArticleReadView"]');
-                                                return view ? view.innerText : '';
-                                            }""")
-                                        else:
-                                            q_text = page.evaluate("""() => {
-                                                const el = document.querySelector('[data-testid="tweetText"]');
-                                                return el ? el.innerText : '';
-                                            }""")
-
-                                        if q_text and len(q_text) >= 30:
-                                            bookmark['text'] = (bookmark.get('text') or '') + \
-                                                f"\n\n--- 引用ツイート ({quoted_url}) ---\n" + q_text
-
-                                        page.goto(bookmark['url'], wait_until='domcontentloaded', timeout=30000)
-                                        page.wait_for_selector('article', timeout=10000)
-                                        time.sleep(1)
-                                except Exception:
-                                    pass
+                    # 外部リンク取得（twclid 付きは広告なので除く）
+                    if post['card'] and 'twclid' not in post['card']:
+                        try:
+                            card_url = post['card']
+                            print(f"\n    → 外部リンク: {card_url[:60]}", end='')
+                            ext_page = context.new_page()
+                            try:
+                                ext_page.goto(card_url, wait_until='domcontentloaded', timeout=15000)
+                                time.sleep(2)
+                                ext_text = ext_page.evaluate("""() => {
+                                    const selectors = ['article', 'main', '#content', '.content', 'body'];
+                                    for (const sel of selectors) {
+                                        const el = document.querySelector(sel);
+                                        if (el && el.innerText.length > 200) return el.innerText;
+                                    }
+                                    return '';
+                                }""")
+                                if ext_text and len(ext_text) >= 100:
+                                    bookmark['text'] = (bookmark.get('text') or '') + \
+                                        f"\n\n--- 外部リンク ({ext_page.url}) ---\n" + ext_text[:5000]
+                            except Exception:
+                                pass
+                            finally:
+                                ext_page.close()
                         except Exception:
                             pass
 
-                    # 外部リンク取得
-                    if post_type == 'tweet':
-                        try:
-                            # そのツイートのarticle要素内に限定してcard.wrapperを探す（ページ全体だとサイドバー等の無関係なカードを拾う）
-                            tweet_article = page.locator(f'article:has(a[href*="/status/{tweet_id}"])').first
-                            if tweet_article.count() == 0:
-                                tweet_article = page.locator('article').first
-                            card = tweet_article.locator('[data-testid="card.wrapper"] a').first
-                            if card.count() > 0:
-                                card_url = card.get_attribute('href')
-                                # twclid パラメータ付きURLは念のためスキップ（article絞り込みで大半は防げるが保険）
-                                if card_url and 'twclid' in card_url:
-                                    card_url = None
-                                if card_url and ('t.co' in card_url or card_url.startswith('https')) \
-                                        and 'x.com' not in card_url and 'twitter.com' not in card_url:
-                                    print(f"\n    → 外部リンク: {card_url[:60]}", end='')
-                                    ext_page = context.new_page()
-                                    try:
-                                        ext_page.goto(card_url, wait_until='domcontentloaded', timeout=15000)
-                                        time.sleep(2)
-                                        ext_text = ext_page.evaluate("""() => {
-                                            const selectors = ['article', 'main', '#content', '.content', 'body'];
-                                            for (const sel of selectors) {
-                                                const el = document.querySelector(sel);
-                                                if (el && el.innerText.length > 200) return el.innerText;
-                                            }
-                                            return '';
-                                        }""")
-                                        if ext_text and len(ext_text) >= 100:
-                                            bookmark['text'] = (bookmark.get('text') or '') + \
-                                                f"\n\n--- 外部リンク ({ext_page.url}) ---\n" + ext_text[:5000]
-                                    except Exception:
-                                        pass
-                                    finally:
-                                        ext_page.close()
-                        except Exception:
-                            pass
+                except Exception as e:
+                    print(f"\n    本文を取得できません: {type(e).__name__}", end='')
 
-                except Exception:
-                    pass
-
-            print(f"\n本文取得完了")
+            # 本文が空のままの投稿を名指しで知らせる（黙って空で保存しない）
+            empty = [b['url'] for b in new_bookmarks if not b['text']]
+            print(f"\n本文取得完了（{len(new_bookmarks) - len(empty)}/{len(new_bookmarks)}件）")
+            for url in empty:
+                print(f"  本文なし: {url}")
 
         except Exception as e:
             print(f"エラー: {e}")
@@ -499,13 +458,18 @@ def main():
         print("【通常モード】 処理済みIDが出たら自動停止\n")
 
     # ブックマーク収集
-    all_bookmarks = fetch_bookmarks(
-        config,
-        processed_ids=processed_ids,
-        max_bookmarks=args.limit,
-        from_date=from_dt,
-        to_date=to_dt
-    )
+    try:
+        all_bookmarks = fetch_bookmarks(
+            config,
+            processed_ids=processed_ids,
+            max_bookmarks=args.limit,
+            from_date=from_dt,
+            to_date=to_dt
+        )
+    except PageLayoutError as e:
+        print(f"収集失敗: {e}")
+        print("新着0件ではありません。X の画面の変更か、アクセスの拒否が考えられます。")
+        sys.exit(2)
 
     # 新着のみ抽出
     new_bookmarks = [b for b in all_bookmarks if b['id'] not in processed_ids]
