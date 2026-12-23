@@ -964,3 +964,11 @@ x-bookmark-weekly スキルは、5つの手順のうち4つを終えました（
 
 1. レポートの修正方針で、収集プログラムを直してよろしいですか。
 2. まだ作っていない分析用のフォルダ4つ（11/9・11/16・11/29・11/30）も、あわせて作ってよろしいですか。
+Warning: this sign-in ends between 2026-12-23 and 2026-12-26 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+週次ブックマークの収集は、分析用フォルダの作成を除いて完了しました。
+
+1. 新着：4件（12/17〜12/18。うち2件は Anthropic 公式の Claude Code の新しい使い方の解説）
+2. 保存：全文とカテゴリ別の一覧を bookmarks フォルダに作成し、全文を Google ドライブに保存済み
+3. 通知：Discord に送信済み
+
+分析用フォルダ（dotfiles の INBOX/bookmarks_analysis/2026-12-17）は、承認の確認で止まったため、まだ作っていません。作成してよろしいですか？
