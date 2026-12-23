@@ -22,3 +22,6 @@ __pycache__/
 
 # Discord Webhook URL（秘密情報）
 .discord_webhook
+
+# ブックマーク照合の記録（PCごと）
+bookmarks/.last_check.json

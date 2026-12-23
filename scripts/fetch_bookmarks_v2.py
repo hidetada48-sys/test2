@@ -159,6 +159,12 @@ DETAIL_JS = """(id) => {
         body = blocks.find(e => e.hasAttribute('lang')) ||
             blocks.sort((x, y) => y.innerText.length - x.innerText.length)[0] || null;
         text = body ? body.innerText : '';
+        // 題名が見出し（h1）でない長文の記事は、本文が内側の枠に入る。空なら一番長い枠を使う
+        if (!text.trim()) {
+            const inner = [...main.querySelectorAll('article')].sort((x, y) => y.innerText.length - x.innerText.length)[0];
+            const all = (inner || main).innerText;
+            if (all.length >= 500) { type = 'x_article'; text = all; }
+        }
     }
 
     const quote = own('a[href*="/status/"]').find(l => l.parentElement.getAttribute('role') === 'link');
@@ -267,6 +273,8 @@ def fetch_bookmarks(config, processed_ids, max_bookmarks=None, from_date=None, t
             scroll_attempts = 0
             max_scrolls = 10  # 新しい投稿が続けて出てこない回数の上限
             reached_cutoff = False
+            known_run = 0        # 収集済みの投稿が続いた数
+            KNOWN_STOP = 15      # 続けて15件が収集済みなら、そこから下に新着は無いとみなす
 
             while scroll_attempts < max_scrolls and not reached_cutoff and \
                     (max_bookmarks is None or len(bookmarks) < max_bookmarks):
@@ -289,7 +297,8 @@ def fetch_bookmarks(config, processed_ids, max_bookmarks=None, from_date=None, t
                         # 停止判定
                         if dt:
                             # 安全網: 30日より古ければ必ず停止
-                            if dt < cutoff_date:
+                            # 通常の収集では止めない（古い投稿を新しくブックマークしても拾うため）
+                            if dt < cutoff_date and (date_range_mode or max_bookmarks is not None):
                                 reached_cutoff = True
                                 break
 
@@ -303,8 +312,12 @@ def fetch_bookmarks(config, processed_ids, max_bookmarks=None, from_date=None, t
                             elif max_bookmarks is None:
                                 # 通常モード: 処理済みIDが出たら停止
                                 if tweet_id in processed_ids:
-                                    reached_cutoff = True
-                                    break
+                                    known_run += 1
+                                    if known_run >= KNOWN_STOP:
+                                        reached_cutoff = True
+                                        break
+                                    continue
+                                known_run = 0
                             # --limit指定時は処理済みIDがあっても停止しない（phase2でスキップ）
 
                         # 件数上限に達したら即停止
